@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Etrenzik Community Lighting | Own your street lights in 10 years</title>
-<meta name="description" content="A 10-year LED street lighting lease for Georgia and Tennessee HOAs, schools and governments. Compare the 25-year cost against a utility lighting agreement that never ends.">
+<meta name="description" content="A 10-year LED street lighting lease for Georgia, Tennessee and Alabama HOAs, schools and governments. Compare the 25-year cost against a utility lighting agreement that never ends.">
 <style>
 :root{
   --night:#0b1626; --night2:#13243b; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
@@ -108,6 +108,15 @@ details{margin-top:10px} summary{cursor:pointer;color:#1c5cab;font-size:.92rem}
 footer{background:var(--night);color:#b9c3d3;padding:26px 0;font-size:.82rem}
 footer a{color:#d5dbe6}
 ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:break-word}
+
+.dirrow{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:6px 14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem;align-items:start}
+.dirrow .n{grid-column:1/-1;color:var(--ink2);font-size:.84rem;text-align:left}
+.dirrow .ty{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);border:1px solid var(--axis);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.dirstate{margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--night);padding-bottom:4px}
+.dirstate h3{margin:0}
+@media(max-width:640px){.dirrow{grid-template-columns:1fr}}
+label.f select,label.f input[type=search]{padding:8px;border:1px solid var(--axis);border-radius:8px;font:inherit;min-width:200px;background:#fff}
+.statebtn{border:1px solid var(--axis);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer;margin-top:6px}
 </style>
 </head>
 <body>
@@ -123,7 +132,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <div class="wrap hero-grid">
     <div>
       <h1>Pay for your street lights for <em>10 years</em>. Not forever.</h1>
-      <p class="lead">Etrenzik designs, installs and services LED street lighting for Georgia and Tennessee communities on a 10-year lease with nothing due up front. When the lease ends, the payments end and the lights are yours. A utility lighting agreement renews month after month with no finish line.</p>
+      <p class="lead">Etrenzik designs, installs and services LED street lighting for Georgia, Tennessee and Alabama communities on a 10-year lease with nothing due up front. When the lease ends, the payments end and the lights are yours. A utility lighting agreement renews month after month with no finish line.</p>
       <p><a class="btn" href="#" data-go="snapshot">See the 25-year comparison</a></p>
     </div>
     <svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a lit residential street at night">
@@ -156,6 +165,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     <button role="tab" data-tab="hoa">HOAs &amp; developers</button>
     <button role="tab" data-tab="edu">Schools</button>
     <button role="tab" data-tab="gov">Government</button>
+    <button role="tab" data-tab="directory">Utility directory</button>
     <button role="tab" data-tab="sources">Sources</button>
   </div>
 </nav>
@@ -165,7 +175,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 <!-- ================= SNAPSHOT ================= -->
 <section class="tab on" id="snapshot">
   <h2 style="margin-top:.2em">The 25-year snapshot</h2>
-  <p>Same neighborhood, same number of decorative LED post-top lights, two ways to pay. The worked example uses Georgia Power, because its contracts are posted publicly. Tennessee utility lighting leases follow the same pattern; put your own utility's numbers into the calculator under <a href="#" data-go="costs">Cost breakdown</a>.</p>
+  <p>Same neighborhood, same number of decorative LED post-top lights, two ways to pay. The worked example uses Georgia Power, because its contracts are posted publicly. Utility lighting leases in Tennessee, Alabama and other states are built the same way; put your own utility's numbers into the calculator under <a href="#" data-go="costs">Cost breakdown</a>.</p>
 
   <div class="controls">
     <div><div class="small">Subdivision</div>
@@ -234,7 +244,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     </div>
   </div>
 
-  <h2>Run your own numbers, for any Georgia or Tennessee utility</h2>
+  <h2>Run your own numbers, for any utility</h2>
   <p class="small">Defaults are the Georgia Power pay-up-front example. Replace them with the figures from your own utility quote or bill.</p>
   <div class="card">
     <div class="controls">
@@ -263,8 +273,9 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 <!-- ================= PROGRAM ================= -->
 <section class="tab" id="program">
   <h2 style="margin-top:.2em">How utility lighting programs work</h2>
-  <p>Across Georgia and Tennessee, the default way to light a new street is to let the electric utility do it. The utility installs and owns the poles and fixtures, and the community pays a charge per light every month for as long as the lights stand. In Georgia that usually means Georgia Power or an electric membership cooperative. In Tennessee it means your local power company: Nashville Electric Service, Memphis Light, Gas and Water, Knoxville Utilities Board, EPB in Chattanooga, Middle Tennessee Electric and the other distributors of TVA power, many of which publish a leased outdoor lighting rate.<sup><a href="#s29" data-go="sources">29</a></sup></p>
+  <p>Across Georgia, Tennessee, Alabama and the rest of the country, the default way to light a new street is to let the electric utility do it. The utility installs and owns the poles and fixtures, and the community pays a charge per light every month for as long as the lights stand. In Georgia that usually means Georgia Power or an electric membership cooperative. In Alabama it usually means Alabama Power or a cooperative. In Tennessee it means your local power company: Nashville Electric Service, Memphis Light, Gas and Water, Knoxville Utilities Board, EPB in Chattanooga, Middle Tennessee Electric and the other distributors of TVA power, many of which publish a leased outdoor lighting rate.<sup><a href="#s29" data-go="sources">29</a></sup></p>
   <div class="note" style="margin-bottom:18px"><b>Tennessee communities:</b> rates and terms differ from one local power company to the next, and we have not reviewed every one. The questions to ask are the same: who owns the equipment, whether the monthly charge ever ends, what the repair commitment is, and how the rate can change. Send us your agreement or rate sheet and we will run the same 25-year comparison shown here.</div>
+  <p>The <a href="#" data-go="directory">Utility directory</a> lists utilities in every state that run programs like this, with a closer look at Georgia, Tennessee and Alabama.</p>
   <h2>Case study: Georgia Power</h2>
   <p>We read Georgia Power's current lighting tariffs and the Lighting Services Agreements that Georgia cities and counties have posted in public meeting packets. This is what those documents say.</p>
 
@@ -318,7 +329,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <p>You may have more room to leave than you think. The exit is usually written into the agreement itself. In the Georgia Power documents we reviewed, once the initial term is over either side can end it with written notice. Tennessee local power companies set their own terms, so the first step there is reading yours. We help you use that provision properly and have new lights standing before the old ones come down.</p>
 
   <div class="flow">
-    <div class="step"><b>Find the agreement</b><p>Send us your lighting agreement or a recent bill, from Georgia Power or any Georgia or Tennessee utility. We identify which form or tariff you are on.</p></div>
+    <div class="step"><b>Find the agreement</b><p>Send us your lighting agreement or a recent bill, from Georgia Power, Alabama Power, a Tennessee power company or any other utility. We identify which form or tariff you are on.</p></div>
     <div class="step"><b>Check the initial term</b><p>Posted governmental agreements show a one-month initial term, then month to month. Older tariff service carries a two- to five-year minimum.<sup><a href="#s1" data-go="sources">1</a>,<a href="#s8" data-go="sources">8</a></sup></p></div>
     <div class="step"><b>Confirm the notice period</b><p>Thirty days' written notice under the agreement form and most tariffs; six months under the governmental roadway tariff.<sup><a href="#s8" data-go="sources">8</a></sup></p></div>
     <div class="step"><b>We build first</b><p>Etrenzik installs and energizes the new system, so the neighborhood is never dark.</p></div>
@@ -507,6 +518,36 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <div class="note" style="margin-top:16px">Tennessee local governments have their own multi-year contract rules; we work with your attorney on those as well. Parks, trails, streetscapes, public safety buildings and parking: send us the site and we will price it both ways.</div>
 </section>
 
+<!-- ================= DIRECTORY ================= -->
+<section class="tab" id="directory">
+  <h2 style="margin-top:.2em">Utilities that lease lighting by the fixture</h2>
+  <p>Utility-owned lighting billed per fixture, per month is the standard offer almost everywhere in the United States. Below are <b id="dirCount"></b> utilities in all 50 states and the District of Columbia where we confirmed such a program on the utility's own rate sheet or program page. If your lights are on one of these bills, the comparison on this site applies to you.</p>
+
+  <h2>A closer look: Georgia, Tennessee and Alabama</h2>
+  <div class="grid g3">
+    <div class="card fault"><span class="pill">Georgia</span><h3>Georgia Power and the EMCs</h3>
+      <p>New LED lighting from Georgia Power is sold by contract. Posted city contracts show about $8,338 per light pre-paid plus $28.64 a month, or $0 down and a higher monthly charge, renewing month to month with no end date.<sup><a href="#s2" data-go="sources">2</a>,<a href="#s1" data-go="sources">1</a></sup> Georgia's electric membership cooperatives publish their own per-fixture rates.</p>
+      <p><a href="#" data-go="program">Read the Georgia Power case study</a></p>
+      <button class="statebtn" data-state="GA">Show Georgia utilities</button></div>
+    <div class="card fault"><span class="pill">Tennessee</span><h3>TVA's local power companies</h3>
+      <p>Each local power company sets its own lighting rental. Nashville Electric Service lists a 5,000-lumen LED at $13.52 a month and a 30-foot metal pole at $16.15, plus a set-up fee. Knoxville's KUB lists LED fixtures from $9.27 with $6.00 per added pole; Chattanooga's EPB from $6.76 with wood poles from $6.84.<sup><a href="#s31" data-go="sources">31</a></sup> The schedules we read run for a term of not less than one year and state no end to the monthly charge. Decorative subdivision lighting is typically quoted separately.</p>
+      <button class="statebtn" data-state="TN">Show Tennessee utilities</button></div>
+    <div class="card fault"><span class="pill">Alabama</span><h3>Alabama Power</h3>
+      <p>Alabama Power's lighting agreement mirrors Georgia Power's. A posted City of Alabaster agreement covers 20 decorative LED lights at $248.80 a month, with a 36-month initial term that then renews month to month; Alabama Power keeps title to every pole and fixture. Gadsden approved 25 pedestrian lights for $131,273.94 up front plus $581.75 a month.<sup><a href="#s30" data-go="sources">30</a></sup> The company's tariff requires five years where five or more poles or underground service are involved.</p>
+      <button class="statebtn" data-state="AL">Show Alabama utilities</button></div>
+  </div>
+
+  <h2>Find your utility</h2>
+  <div class="controls">
+    <label class="f">State<select id="dirState"><option value="">All states</option></select></label>
+    <label class="f">Search by utility name<input type="search" id="dirSearch" placeholder="e.g. Duke, EMC, Power"></label>
+    <div class="small" id="dirShown"></div>
+  </div>
+  <div class="card" id="dirList"></div>
+  <p class="small" style="margin-top:12px">This list is not exhaustive. The United States has roughly 3,000 electric utilities, and most cooperatives and municipal systems offer some form of leased lighting; we list the investor-owned utilities and the larger public and cooperative systems we could confirm. Program names and sample rates are taken from each utility's linked page as of December 2026 and change often. Some programs are closed to new customers, as noted. Listing here is a statement that the utility offers leased lighting, not a comment on its service.</p>
+  <div class="cta"><div><h3>See your utility on the list?</h3><p>Send us your lighting bill or agreement and we'll show you the 25-year comparison.</p></div><a class="btn" href="https://www.etrenzik.com" rel="noopener">Request a lighting analysis</a></div>
+</section>
+
 <!-- ================= SOURCES ================= -->
 <section class="tab" id="sources">
   <h2 style="margin-top:.2em">Sources and method</h2>
@@ -541,6 +582,8 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     <li id="s27">City of Boulder <a href="https://bouldercolorado.gov/projects/streetlight-acquisition">streetlight acquisition</a>; U.S. DOE Better Buildings, <a href="https://betterbuildingssolutioncenter.energy.gov/huntington-beach-ca">Huntington Beach</a>.</li>
     <li id="s28">DarkSky International and the Illuminating Engineering Society, Five Principles for Responsible Outdoor Lighting. <a href="https://darksky.org/resources/guides-and-how-tos/lighting-principles/">Page</a></li>
     <li id="s29">Examples of Tennessee leased lighting programs: Memphis Light, Gas and Water <a href="https://www.mlgw.com/images/content/files/pdf_rates/LeasedOutdoorLightingRates.pdf">leased outdoor lighting rates</a>; Middle Tennessee Electric <a href="https://www.mte.com/OutdoorLights">outdoor lights</a>.</li>
+    <li id="s30">Alabama Power <a href="https://www.alabamapower.com/content/dam/alabama-power/pdfs-docs/Rates/FPL.pdf">Rate FPL</a>; City of Alabaster council agenda, Oct. 28, 2024, Alabama Power lighting services agreement (<a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/alabastal-meet-75e8f616908148ffb0a30bfcb4997869/ITEM-Attachment-001-9be730fc77254e79b06dbe686ace9dba.pdf">PDF</a>); Gadsden City Council minutes, Dec. 16, 2025 (<a href="https://www.cityofgadsden.com/AgendaCenter/ViewFile/Minutes/_12162025-1279">minutes</a>).</li>
+    <li id="s31">Nashville Electric Service <a href="https://www.nespower.com/programs-and-services/security-lighting/">security lighting</a> and <a href="https://nespower.com/-/media/project/nes/common/pdfs/commercial-rates/2023/ls-january-2023-retail-rate-schedule.pdf">Schedule LS</a>; Knoxville Utilities Board <a href="https://www.kub.org/uploads/LS_1869.pdf">Schedule LS</a> (2026); EPB <a href="https://static.epb.com/media/documents/2026_11_EPB_Outdoor_Lighting_Rates_External.pdf">outdoor lighting rates</a> (Nov. 2026); Memphis Light, Gas and Water <a href="https://www.mlgw.com/images/content/files/pdf_rates/LS%20Jan24.pdf">Schedule LS</a>.</li>
   </ol>
 </section>
 
@@ -552,6 +595,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <p>© 2026 Etrenzik</p>
 </div></footer>
 
+<script src="utilities.js"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -696,6 +740,39 @@ function exitCalc(){
   verdict((g-u)*n,$('xDiff'),$('xDiffSub'),'. Break-even is about '+usd2(be)+' per light per month.');
 }
 ['xLights','xMo','xEsc'].forEach(i=>$(i).oninput=exitCalc);
+/* ---------- directory ---------- */
+(function(){
+  const U=window.UTILITIES||[]; if(!U.length)return;
+  const ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+  const TY={IOU:'Investor-owned',coop:'Cooperative',municipal:'Municipal',public:'Public power'};
+  const FIRST=['GA','TN','AL'];
+  const codes=Object.keys(ST).filter(c=>U.some(r=>r.s===c)).sort((a,b)=>{
+    const ia=FIRST.indexOf(a),ib=FIRST.indexOf(b); if(ia>-1||ib>-1)return (ia>-1?ia:9)-(ib>-1?ib:9); return ST[a].localeCompare(ST[b]);});
+  const sel=$('dirState'), q=$('dirSearch'), list=$('dirList');
+  $('dirCount').textContent=U.length;
+  codes.slice().sort((a,b)=>ST[a].localeCompare(ST[b])).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=ST[c]+' ('+U.filter(r=>r.s===c).length+')';sel.appendChild(o);});
+  function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+  function render(){
+    const st=sel.value, term=q.value.trim().toLowerCase(); list.textContent=''; let n=0;
+    codes.forEach(c=>{
+      if(st&&c!==st)return;
+      const rows=U.filter(r=>r.s===c&&(!term||r.u.toLowerCase().includes(term)||r.p.toLowerCase().includes(term)));
+      if(!rows.length)return; n+=rows.length;
+      const h=el('div','dirstate'); h.appendChild(el('h3',null,ST[c])); h.appendChild(el('span','small',rows.length+(rows.length===1?' utility':' utilities'))); list.appendChild(h);
+      rows.forEach(r=>{
+        const d=el('div','dirrow'); const a=el('div'); a.appendChild(el('b',null,r.u)); a.appendChild(el('span','ty',TY[r.t]||r.t)); d.appendChild(a);
+        d.appendChild(el('div',null,r.p));
+        const l=el('a',null,'Source'); l.href=r.l; l.target='_blank'; l.rel='noopener nofollow'; d.appendChild(l);
+        if(r.n)d.appendChild(el('div','n',r.n));
+        list.appendChild(d);});
+    });
+    if(!n)list.appendChild(el('p','small','No utilities match. Try a shorter search, or send us your bill and we will look it up.'));
+    $('dirShown').textContent='Showing '+n+' of '+U.length;
+  }
+  sel.onchange=render; q.oninput=render;
+  document.querySelectorAll('.statebtn').forEach(b=>b.onclick=()=>{sel.value=b.dataset.state;q.value='';render();sel.scrollIntoView({behavior:'smooth',block:'start'});});
+  render();
+})();
 renderSnap(); calc(); exitCalc();
 })();
 </script>
