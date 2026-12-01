@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etrenzik Community Lighting | Own your street lights in 10 years</title>
+<meta name="description" content="A 10-year LED street lighting lease for Georgia HOAs, schools and governments. Compare the 25-year cost against a utility lighting agreement that never ends.">
+<style>
+:root{
+  --night:#0b1626; --night2:#13243b; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --page:#f9f9f7; --surface:#fcfcfb; --line:#e1e0d9; --axis:#c3c2b7;
+  --us:#2a78d6; --gp:#eb6834; --glow:#ffd27a; --good:#006300; --crit:#d03b3b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--page);line-height:1.55}
+a{color:#1c5cab}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h2{font-size:1.6rem;margin-top:1.6em}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+small,.small{font-size:.84rem;color:var(--ink2)}
+sup a{text-decoration:none;font-weight:600}
+
+/* header + hero */
+header.top{background:var(--night);color:#fff}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand b{font-size:1.15rem;letter-spacing:.04em}
+.brand span{color:var(--glow)}
+.btn{display:inline-block;background:var(--glow);color:#1b1300;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:.95rem}
+.hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);margin:.6em 0 .3em}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p.lead{font-size:1.1rem;color:#d5dbe6;max-width:34em}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--night);border-top:1px solid #23344d}
+.tabrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tabrow button{flex:0 0 auto;background:none;border:0;color:#b9c3d3;padding:14px 14px;font:inherit;font-size:.93rem;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabrow button[aria-selected="true"]{color:#fff;border-bottom-color:var(--glow);font-weight:650}
+.tabrow button:hover{color:#fff}
+section.tab{display:none;padding:28px 0 56px}
+section.tab.on{display:block}
+
+/* cards, tiles */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
+@media(max-width:640px){.g2,.g4{grid-template-columns:1fr}}
+.tile .k{font-size:.82rem;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:1.9rem;font-weight:700;margin:.1em 0}
+.tile .s{font-size:.88rem;color:var(--ink2)}
+.heroTile{background:var(--night);color:#fff;border:0}
+.heroTile .k{color:#b9c3d3}.heroTile .v{font-size:clamp(2.4rem,6vw,3.6rem);color:var(--glow)}.heroTile .s{color:#d5dbe6}
+.vs{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dot.us{background:var(--us)}.dot.gp{background:var(--gp)}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:6px 0 18px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:8px 16px;font:inherit;font-size:.92rem;cursor:pointer}
+.seg button.on{background:var(--night);color:#fff}
+label.f{display:flex;flex-direction:column;font-size:.82rem;color:var(--ink2);gap:4px}
+label.f input[type=number]{width:120px;padding:8px;border:1px solid var(--axis);border-radius:8px;font:inherit}
+label.f input[type=range]{width:170px}
+
+/* chart */
+.chartbox{position:relative}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem;color:var(--ink2);margin-bottom:6px}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.84rem;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;min-width:190px}
+.tip b{display:block;margin-bottom:2px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+.tablewrap{overflow-x:auto}
+details{margin-top:10px} summary{cursor:pointer;color:#1c5cab;font-size:.92rem}
+
+/* bars */
+.bars .row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 80px;gap:10px;align-items:center;margin:7px 0;font-size:.92rem}
+.bars .bar{height:14px;background:var(--us);border-radius:0 4px 4px 0}
+.bars .row .n{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bars .row{grid-template-columns:1fr 70px}.bars .row .track{grid-column:1/-1;order:3}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;counter-reset:s;margin:14px 0}
+.flow .step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px 14px}
+.flow .step::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--night);color:var(--glow);font-weight:700;margin-bottom:8px}
+.flow.gpflow .step::before{background:var(--gp);color:#fff}
+.flow .step b{display:block;margin-bottom:4px}
+.flow .step p{margin:0;font-size:.9rem;color:var(--ink2)}
+
+.fault{border-left:4px solid var(--gp)}
+.win{border-left:4px solid var(--us)}
+.note{background:#fff8e6;border:1px solid #f0dca6;border-radius:10px;padding:12px 14px;font-size:.9rem}
+.quote{font-size:1.15rem;font-weight:600;margin:0 0 6px}
+.pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:#e8eef7;color:#184f95;font-weight:600;margin-bottom:6px}
+.cta{background:var(--night);color:#fff;border-radius:var(--radius);padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.cta h3{margin:0;font-size:1.3rem}.cta p{margin:.2em 0 0;color:#d5dbe6}
+footer{background:var(--night);color:#b9c3d3;padding:26px 0;font-size:.82rem}
+footer a{color:#d5dbe6}
+ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:break-word}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap brand">
+    <b>ETRENZIK <span>Community Lighting</span></b>
+    <a class="btn" href="https://www.etrenzik.com" rel="noopener">Request a lighting analysis</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Pay for your street lights for <em>10 years</em>. Not forever.</h1>
+      <p class="lead">Etrenzik designs, installs and services LED street lighting for Georgia communities on a 10-year lease with nothing due up front. When the lease ends, the payments end and the lights are yours. A utility lighting agreement renews month after month with no finish line.</p>
+      <p><a class="btn" href="#" data-go="snapshot">See the 25-year comparison</a></p>
+    </div>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a lit residential street at night">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#fff" opacity=".7"><circle cx="40" cy="30" r="1.2"/><circle cx="120" cy="60" r="1"/><circle cx="210" cy="22" r="1.3"/><circle cx="300" cy="50" r="1"/><circle cx="390" cy="28" r="1.2"/><circle cx="470" cy="70" r="1"/><circle cx="340" cy="95" r=".9"/><circle cx="80" cy="100" r=".9"/></g>
+      <g fill="#1c3352"><path d="M20 250v-70l45-32 45 32v70z"/><path d="M150 250v-58l40-28 40 28v58z"/><path d="M290 250v-72l48-34 48 34v72z"/><path d="M410 250v-56l38-27 38 27v56z"/></g>
+      <g fill="#ffd27a" opacity=".85"><rect x="45" y="200" width="14" height="16"/><rect x="72" y="200" width="14" height="16"/><rect x="180" y="208" width="13" height="14"/><rect x="318" y="198" width="14" height="16"/><rect x="345" y="198" width="14" height="16"/><rect x="440" y="210" width="13" height="14"/></g>
+      <rect x="0" y="250" width="520" height="50" fill="#0a1220"/>
+      <g stroke="#40536f" stroke-width="3" stroke-dasharray="22 16"><path d="M0 276h520"/></g>
+      <g>
+        <ellipse cx="130" cy="150" rx="80" ry="120" fill="url(#g)"/><ellipse cx="270" cy="150" rx="80" ry="120" fill="url(#g)"/><ellipse cx="400" cy="150" rx="80" ry="120" fill="url(#g)"/>
+        <g fill="#0a1220" stroke="#5f7393" stroke-width="1"><rect x="127" y="132" width="6" height="120"/><rect x="267" y="132" width="6" height="120"/><rect x="397" y="132" width="6" height="120"/></g>
+        <g fill="#ffe3a6"><path d="M118 132h24l-4-22h-16z"/><path d="M258 132h24l-4-22h-16z"/><path d="M388 132h24l-4-22h-16z"/></g>
+        <g fill="#5f7393"><path d="M114 108h32l-16-10z"/><path d="M254 108h32l-16-10z"/><path d="M384 108h32l-16-10z"/></g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap tabrow" role="tablist">
+    <button role="tab" data-tab="snapshot" aria-selected="true">Savings snapshot</button>
+    <button role="tab" data-tab="costs">Cost breakdown</button>
+    <button role="tab" data-tab="program">The Georgia Power program</button>
+    <button role="tab" data-tab="exit">Already under contract?</button>
+    <button role="tab" data-tab="service">Service &amp; safety</button>
+    <button role="tab" data-tab="hoa">HOAs &amp; developers</button>
+    <button role="tab" data-tab="edu">Schools</button>
+    <button role="tab" data-tab="gov">Government</button>
+    <button role="tab" data-tab="sources">Sources</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= SNAPSHOT ================= -->
+<section class="tab on" id="snapshot">
+  <h2 style="margin-top:.2em">The 25-year snapshot</h2>
+  <p>Same neighborhood, same number of decorative LED post-top lights, two ways to pay. Pick a subdivision size and the Georgia Power structure to compare.</p>
+
+  <div class="controls">
+    <div><div class="small">Subdivision</div>
+      <div class="seg" id="sizeSeg"><button data-size="small" class="on">Small · 50 homes · 18 lights</button><button data-size="large">Large · 300 homes · 105 lights</button></div></div>
+    <div><div class="small">Georgia Power structure</div>
+      <div class="seg" id="gpSeg"><button data-gp="prepay" class="on">Pay up front + monthly</button><button data-gp="zero">$0 down, higher monthly</button></div></div>
+    <label class="f">Utility price increases per year: <b id="escLbl">3%</b><input type="range" id="esc" min="0" max="6" step="0.5" value="3"></label>
+  </div>
+
+  <div class="grid g4">
+    <div class="card tile heroTile" style="grid-column:span 2">
+      <div class="k">Estimated 25-year savings with Etrenzik</div>
+      <div class="v" id="hSave">–</div>
+      <div class="s" id="hSaveSub"></div>
+    </div>
+    <div class="card tile"><div class="k">Due up front</div>
+      <div class="v" id="hUp">$0</div>
+      <div class="s"><span class="dot gp"></span>Georgia Power: <b id="hUpGp"></b></div></div>
+    <div class="card tile"><div class="k">Payments end</div>
+      <div class="v">Year 10</div>
+      <div class="s"><span class="dot gp"></span>Georgia Power: no end date<sup><a href="#s1" data-go="sources">1</a></sup></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Cumulative cost over 25 years</h3>
+    <div class="legend"><span><span class="dot us"></span>Etrenzik 10-year lease, then you own it</span><span><span class="dot gp"></span>Georgia Power lighting agreement</span></div>
+    <div class="chartbox" id="chartBox"><svg id="chart" viewBox="0 0 760 360" role="img" aria-label="Line chart of cumulative lighting cost over 25 years"></svg><div class="tip" id="tip"></div></div>
+    <details><summary>Show the numbers as a table</summary><div class="tablewrap"><table id="yearTable"></table></div></details>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card tile"><div class="k">Etrenzik lease payment</div><div class="v" id="tPay"></div><div class="s" id="tPaySub"></div></div>
+    <div class="card tile"><div class="k">Your cost after year 10</div><div class="v" id="tAfter"></div><div class="s">per light per month for energy and upkeep, versus <b id="tAfterGp"></b> to Georgia Power in year 11</div></div>
+    <div class="card tile"><div class="k">25-year total</div><div class="v" id="tTot"></div><div class="s"><span class="dot gp"></span>Georgia Power: <b id="tTotGp"></b></div></div>
+  </div>
+
+  <p class="small" style="margin-top:14px">Georgia Power figures use per-light pricing from publicly posted Georgia Power Lighting Services Agreements: the pay-up-front case is the City of Dunwoody's 24 LED post-top lights ($200,119 pre-payment plus $687.36 a month)<sup><a href="#s2" data-go="sources">2</a></sup>; the $0-down case is an Effingham County agenda proposal for 11 LED roadway lights ($845.90 a month)<sup><a href="#s3" data-go="sources">3</a></sup>, a larger fixture than a post-top. Your quote will differ. Etrenzik figures are planning estimates built from market prices; see the cost breakdown. All figures before sales tax.</p>
+
+  <h2>How the lease works</h2>
+  <div class="flow">
+    <div class="step"><b>We design it</b><p>Photometric layout and fixture selection to fit the community's look.</p></div>
+    <div class="step"><b>We install it</b><p>Poles, bases, fixtures, trench, conduit and wire. Nothing due up front.</p></div>
+    <div class="step"><b>You pay a flat lease</b><p>One fixed monthly payment for 10 years, with service included.</p></div>
+    <div class="step"><b>Payments stop</b><p>After month 120 the lease is finished and the system is yours.</p></div>
+    <div class="step"><b>You own the asset</b><p>From then on you cover only energy and routine upkeep.</p></div>
+  </div>
+
+  <div class="cta"><div><h3>Want this run on your plat?</h3><p>Send us the site plan and we'll return a light count, lease payment and 25-year comparison.</p></div><a class="btn" href="https://www.etrenzik.com" rel="noopener">Request a lighting analysis</a></div>
+</section>
+
+<!-- ================= COSTS ================= -->
+<section class="tab" id="costs">
+  <h2 style="margin-top:.2em">What it costs to light a subdivision</h2>
+  <p>The lease payment has to carry everything we spend to put the system in the ground: equipment at market price, installation, wiring, engineering, and ten years of service. Here is the build-up for one decorative LED post-top light.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Installed cost per light (small subdivision)</h3>
+      <div class="bars" id="costBars"></div>
+      <p class="small" style="margin-top:10px">Equipment is priced from published distributor listings for a 4-inch aluminum pole with LED acorn fixture ($1,549 kit, plus photocell and freight)<sup><a href="#s4" data-go="sources">4</a></sup>. Trench and wire use published unit prices for open trench with conduit and lighting conductor<sup><a href="#s5" data-go="sources">5</a></sup>, at about 150 feet of circuit per light. Foundation, setting labor, engineering and the service reserve are Etrenzik planning estimates. As a cross-check, the City of Dunwoody's posted Georgia Power pre-payment works out to about $8,338 per post-top light<sup><a href="#s2" data-go="sources">2</a></sup>.</p>
+    </div>
+    <div class="card">
+      <h3>Small and large subdivision, side by side</h3>
+      <div class="tablewrap"><table id="sizeTable"></table></div>
+      <p class="small" style="margin-top:10px">Light counts assume roughly 40 to 50 feet of street per home and post-top lights every 125 to 150 feet, which is in line with published municipal spacing standards<sup><a href="#s6" data-go="sources">6</a></sup>. The large subdivision assumes a 6% volume saving on hard costs.</p>
+    </div>
+  </div>
+
+  <h2>Run your own numbers</h2>
+  <div class="card">
+    <div class="controls">
+      <label class="f">Number of lights<input type="number" id="cLights" value="40" min="1"></label>
+      <label class="f">Georgia Power up-front, per light ($)<input type="number" id="cUp" value="8338" min="0"></label>
+      <label class="f">Georgia Power monthly, per light ($)<input type="number" id="cMo" value="28.64" min="0" step="0.01"></label>
+      <label class="f">Utility increases per year (%)<input type="number" id="cEsc" value="3" min="0" max="10" step="0.5"></label>
+    </div>
+    <div class="grid g3">
+      <div class="tile"><div class="k"><span class="dot us"></span>Etrenzik, 25 years</div><div class="v" id="cUs"></div><div class="s" id="cUsSub"></div></div>
+      <div class="tile"><div class="k"><span class="dot gp"></span>Georgia Power, 25 years</div><div class="v" id="cGp"></div><div class="s" id="cGpSub"></div></div>
+      <div class="tile"><div class="k">Difference</div><div class="v" id="cDiff"></div><div class="s" id="cDiffSub"></div></div>
+    </div>
+  </div>
+
+  <h2>What's in the Etrenzik 25-year total</h2>
+  <div class="tablewrap card"><table>
+    <tr><th>Item</th><th>Assumption</th></tr>
+    <tr><td>Lease payments</td><td>120 fixed monthly payments covering equipment, installation, engineering, financing and service during the lease. Then they stop.</td></tr>
+    <tr><td>Energy, all 25 years</td><td>About $2.75 per light per month to start for a 60-watt LED on Georgia Power's energy-only schedule for customer-owned lights (21.6 kWh at 7.515¢, plus an allowance for riders and fees)<sup><a href="#s7" data-go="sources">7</a></sup>, rising with the utility increase rate you choose.</td></tr>
+    <tr><td>Upkeep after the lease</td><td>$50 per light per year in years 11 to 25, rising 2.5% a year.</td></tr>
+    <tr><td>Fixture replacement</td><td>One new LED fixture per pole in year 18 ($450). Listed LED fixture life is 70,000 hours or more, about 16 years of nightly use<sup><a href="#s4" data-go="sources">4</a></sup>.</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= PROGRAM ================= -->
+<section class="tab" id="program">
+  <h2 style="margin-top:.2em">How Georgia Power's lighting program works</h2>
+  <p>We read Georgia Power's current lighting tariffs and the Lighting Services Agreements that Georgia cities and counties have posted in public meeting packets. This is what those documents say.</p>
+
+  <div class="flow gpflow">
+    <div class="step"><b>You sign a Lighting Services Agreement</b><p>New LED lighting is sold by contract. The older tariff for non-governmental customers closed to new installations after December 31, 2019.<sup><a href="#s8" data-go="sources">8</a></sup></p></div>
+    <div class="step"><b>You pre-pay, or pay more monthly</b><p>Posted contracts show both: a large pre-payment with a lower monthly charge, or $0 down with a higher one.<sup><a href="#s2" data-go="sources">2</a>,<a href="#s3" data-go="sources">3</a></sup></p></div>
+    <div class="step"><b>Georgia Power owns everything</b><p>The agreement says it is not a sale or lease of goods and the equipment remains Georgia Power's property.<sup><a href="#s1" data-go="sources">1</a></sup></p></div>
+    <div class="step"><b>Two charges every month</b><p>A contract "Service Cost" that is not on any tariff sheet, plus energy at whatever tariff is in effect when billed.<sup><a href="#s1" data-go="sources">1</a></sup></p></div>
+    <div class="step"><b>It renews month to month</b><p>After the initial term it renews automatically. None of the documents we read has an end date or a buyout.<sup><a href="#s1" data-go="sources">1</a></sup></p></div>
+  </div>
+
+  <h2>Where the program falls short</h2>
+  <div class="grid g2">
+    <div class="card fault"><h3>You pay for it and never own it</h3><p>Even where the customer pre-pays the construction cost, the poles and fixtures stay on Georgia Power's books. Dunwoody pre-paid $200,119 for 24 lights and still pays $687.36 every month.<sup><a href="#s2" data-go="sources">2</a></sup></p></div>
+    <div class="card fault"><h3>There is no last payment</h3><p>The agreement renews month to month indefinitely. A Flowery Branch HOA was reported to be paying $34.71 per light per month on a developer-era contract with no payoff date.<sup><a href="#s9" data-go="sources">9</a></sup></p></div>
+    <div class="card fault"><h3>The price moves, and it has moved up</h3><p>Georgia Power's published lighting rates rose about 34% between March 2023 and June 2026 (table below). A 2025 Dunwoody staff memo says the city was advised of a 20% increase once a proposal expired.<sup><a href="#s10" data-go="sources">10</a></sup></p></div>
+    <div class="card fault"><h3>No repair deadline</h3><p>The 2026 agreement form states: "No restoration timeline can or will be guaranteed."<sup><a href="#s11" data-go="sources">11</a></sup> Outages are not a breach, and liability is capped.</p></div>
+    <div class="card fault"><h3>Damage is on you</h3><p>The customer is responsible for damage to the equipment caused by anyone other than Georgia Power or its contractor, and for tree trimming.<sup><a href="#s1" data-go="sources">1</a></sup></p></div>
+    <div class="card fault"><h3>Terms can change on 30 days' notice</h3><p>The agreement lets Georgia Power modify terms with 30 days' written notice, subject to law and regulation.<sup><a href="#s1" data-go="sources">1</a>,<a href="#s11" data-go="sources">11</a></sup></p></div>
+    <div class="card fault"><h3>LED savings may not reach you</h3><p>The Atlanta Journal-Constitution reported in 2016 that after Decatur's street lights went LED, the city's bill went up by about $1,000 a year.<sup><a href="#s12" data-go="sources">12</a></sup></p></div>
+    <div class="card fault"><h3>The developer signs, the HOA pays</h3><p>The lighting deal is usually made before a single homeowner moves in. The association inherits a bill it did not negotiate.</p></div>
+  </div>
+
+  <h2>Georgia Power's published lighting rates, 2023 to 2026</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Tariff item</th><th class="n">Mar 2023</th><th class="n">Jan 2025</th><th class="n">Jun 2026</th><th class="n">Change</th></tr>
+    <tr><td>70W cobrahead, non-governmental (OLNG), per month</td><td class="n">$11.24</td><td class="n">$14.84</td><td class="n">$15.08</td><td class="n">+34%</td></tr>
+    <tr><td>LED roadway 5,000 lumen, governmental (RLG), per month</td><td class="n">$7.56</td><td class="n">$9.97</td><td class="n">$10.14</td><td class="n">+34%</td></tr>
+    <tr><td>LED post-top 8,500 lumen, governmental (RLG), per month</td><td class="n">$12.28</td><td class="n">$16.20</td><td class="n">$16.47</td><td class="n">+34%</td></tr>
+    <tr><td>12-foot pole, underground service, one-time charge</td><td class="n">$502.35</td><td class="n">$662.79</td><td class="n">$673.87</td><td class="n">+34%</td></tr>
+    <tr><td>Energy for outdoor lighting (EOL), per kWh</td><td class="n">5.60¢</td><td class="n">n/a</td><td class="n">7.52¢</td><td class="n">+34%</td></tr>
+  </table>
+  <p class="small" style="margin-top:8px">From Georgia Power's archived and current tariff sheets.<sup><a href="#s8" data-go="sources">8</a></sup> Rates exclude fuel, environmental and franchise-fee riders. Governmental fixture rates do not include energy or poles.</p></div>
+
+  <h2>What posted contracts actually charge</h2>
+  <div class="card tablewrap"><table>
+    <tr><th>Customer</th><th>Lights</th><th class="n">Pre-payment</th><th class="n">Monthly</th><th class="n">Per light / month</th></tr>
+    <tr><td>City of Dunwoody (2022)<sup><a href="#s2" data-go="sources">2</a></sup></td><td>24 LED post-tops</td><td class="n">$200,119</td><td class="n">$687.36</td><td class="n">$28.64</td></tr>
+    <tr><td>City of Dunwoody (2025)<sup><a href="#s10" data-go="sources">10</a></sup></td><td>13 post-tops</td><td class="n">about $120,000</td><td class="n">$372.32</td><td class="n">$28.64</td></tr>
+    <tr><td>Effingham County roundabout<sup><a href="#s11" data-go="sources">11</a></sup></td><td>25 LED roadway</td><td class="n">$142,794</td><td class="n">$535.00</td><td class="n">$21.40</td></tr>
+    <tr><td>Effingham County agenda proposal<sup><a href="#s3" data-go="sources">3</a></sup></td><td>11 LED roadway</td><td class="n">$0</td><td class="n">$845.90</td><td class="n">$76.90</td></tr>
+    <tr><td>City of Woodbine (2025)<sup><a href="#s13" data-go="sources">13</a></sup></td><td>231 LED fixtures</td><td class="n">$0</td><td class="n">$4,293.34</td><td class="n">$18.59</td></tr>
+    <tr><td>City of Forest Park<sup><a href="#s1" data-go="sources">1</a></sup></td><td>1 LED area light, existing pole</td><td class="n">$0</td><td class="n">$27.00</td><td class="n">$27.00</td></tr>
+  </table>
+  <p class="small" style="margin-top:8px">Per-light figures are our division of the contract totals. These are governmental agreements; we did not find a publicly posted HOA or developer agreement, so private pricing may differ.</p></div>
+</section>
+
+<!-- ================= EXIT ================= -->
+<section class="tab" id="exit">
+  <h2 style="margin-top:.2em">Already in a Georgia Power lighting agreement?</h2>
+  <p>You may have more room to leave than you think. The exit is written into the agreement itself: once the initial term is over, the documents we reviewed let either side end it with written notice. We help you use that provision properly and have new lights standing before the old ones come down.</p>
+
+  <div class="flow">
+    <div class="step"><b>Find the agreement</b><p>Send us your Lighting Services Agreement or a recent bill. We identify which form or tariff you are on.</p></div>
+    <div class="step"><b>Check the initial term</b><p>Posted governmental agreements show a one-month initial term, then month to month. Older tariff service carries a two- to five-year minimum.<sup><a href="#s1" data-go="sources">1</a>,<a href="#s8" data-go="sources">8</a></sup></p></div>
+    <div class="step"><b>Confirm the notice period</b><p>Thirty days' written notice under the agreement form and most tariffs; six months under the governmental roadway tariff.<sup><a href="#s8" data-go="sources">8</a></sup></p></div>
+    <div class="step"><b>We build first</b><p>Etrenzik installs and energizes the new system, so the neighborhood is never dark.</p></div>
+    <div class="step"><b>Give notice, start the clock</b><p>Georgia Power removes its equipment. Your 10-year lease begins, and it has an end.</p></div>
+  </div>
+
+  <div class="note"><b>Read before you act.</b> Ending an agreement before its initial term is over, or without proper notice, is treated as a default, and Georgia Power may bill what is owed for the rest of the term.<sup><a href="#s1" data-go="sources">1</a></sup> Time the exit for after the initial term. Georgia Power owns its poles and fixtures and will remove them, so a switch means a new system. Agreement terms vary, and the HOA and developer form was not among the public documents we found. This page is general information, not legal advice; have your attorney review your agreement.</div>
+
+  <h2>Does switching save money? Check your rate.</h2>
+  <div class="card">
+    <div class="controls">
+      <label class="f">Lights under contract<input type="number" id="xLights" value="18" min="1"></label>
+      <label class="f">Current charge per light, monthly ($)<input type="number" id="xMo" value="34.71" min="0" step="0.01"></label>
+      <label class="f">Utility increases per year (%)<input type="number" id="xEsc" value="3" min="0" max="10" step="0.5"></label>
+    </div>
+    <div class="grid g3">
+      <div class="tile"><div class="k"><span class="dot gp"></span>Stay, next 25 years</div><div class="v" id="xStay"></div><div class="s">and still paying in year 26</div></div>
+      <div class="tile"><div class="k"><span class="dot us"></span>Switch to an Etrenzik lease</div><div class="v" id="xSwitch"></div><div class="s" id="xSwitchSub"></div></div>
+      <div class="tile"><div class="k">Result</div><div class="v" id="xDiff"></div><div class="s" id="xDiffSub"></div></div>
+    </div>
+    <p class="small" style="margin-top:10px">The default rate is the $34.71 per light reported for a Flowery Branch HOA.<sup><a href="#s9" data-go="sources">9</a></sup> Switching replaces the whole system, so the lease carries full installation cost. At low existing rates the 25-year cost can favor staying; the calculator shows that plainly, along with the break-even rate.</p>
+  </div>
+
+  <h2>Points to raise with your attorney</h2>
+  <div class="grid g3">
+    <div class="card"><span class="pill">HOAs &amp; condominiums</span><h3>Developer-era contracts</h3><p>Georgia's Condominium Act lets owners cancel certain contracts signed during developer control by majority vote within 12 months after control ends (O.C.G.A. § 44-3-101(d)).<sup><a href="#s14" data-go="sources">14</a></sup> That section covers condominiums; we found no matching provision for property owners' associations, so most HOAs will rely on the agreement's own notice clause.</p></div>
+    <div class="card"><span class="pill">Schools</span><h3>Multi-year contract limits</h3><p>O.C.G.A. § 20-2-506 sets conditions on school systems' multi-year lease and purchase contracts, including termination at the end of each calendar year absent renewal.<sup><a href="#s15" data-go="sources">15</a></sup> Whether it reaches a lighting services agreement is a question for board counsel.</p></div>
+    <div class="card"><span class="pill">Cities &amp; counties</span><h3>Annual termination</h3><p>O.C.G.A. § 36-60-13 requires local governments' multi-year lease and purchase contracts to terminate without further obligation at the close of each year unless renewed.<sup><a href="#s16" data-go="sources">16</a></sup> Savannah's 2026 agreement allows termination for convenience on 30 days' notice.<sup><a href="#s17" data-go="sources">17</a></sup></p></div>
+  </div>
+</section>
+
+<!-- ================= SERVICE ================= -->
+<section class="tab" id="service">
+  <h2 style="margin-top:.2em">A dark street light is a safety problem</h2>
+  <p>Lighting only does its job when it is on. The question to ask any lighting provider is simple: when a light goes out, what does the contract oblige them to do, and by when?</p>
+
+  <div class="grid g2">
+    <div class="card fault">
+      <span class="pill">Georgia Power agreement</span>
+      <p class="quote">"No restoration timeline can or will be guaranteed"</p>
+      <p class="small">Georgia Power Lighting Services Agreement, 2026 governmental form.<sup><a href="#s11" data-go="sources">11</a></sup></p>
+      <ul>
+        <li>Service interruptions are not a breach and give no right to withhold payment.<sup><a href="#s17" data-go="sources">17</a></sup></li>
+        <li>Liability is capped at what the customer paid in a year.<sup><a href="#s11" data-go="sources">11</a></sup></li>
+        <li>A 2022 Georgia Power confirmation email said lights are normally repaired in three business days, weather permitting. That is a target, not a contract term.<sup><a href="#s18" data-go="sources">18</a></sup></li>
+      </ul>
+    </div>
+    <div class="card win">
+      <span class="pill">Etrenzik lease</span>
+      <p class="quote">Service is part of the lease, in writing.</p>
+      <ul>
+        <li>Repairs and replacement parts are included for the full 10 years.</li>
+        <li>A response commitment is written into your lease, not left to "commercially reasonable efforts."</li>
+        <li>One direct contact for the board or facility manager. No guessing whose pole it is.</li>
+        <li>After the lease, the lights are yours and you choose who services them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What the public record shows</h2>
+  <div class="grid g2">
+    <div class="card"><span class="pill">Smyrna · 2024–25</span><h3>Ten weeks from report to resolved</h3><p>A resident's city service request for a broken street light opened November 18, 2024 and was marked resolved January 30, 2025. The resident wrote that Georgia Power had already been told and had not fixed it; the city answered that Georgia Power owns the lights.<sup><a href="#s19" data-go="sources">19</a></sup></p></div>
+    <div class="card"><span class="pill">Atlanta · 2022 audit</span><h3>A light out from March to November</h3><p>The AJC's coverage of the city auditor's report describes a Georgia Power light reported out in March 2021 and still out in November. The same audit found the city could not produce all of its lighting agreements. In fairness, it also found a higher outage rate on city-owned lights than on Georgia Power's.<sup><a href="#s20" data-go="sources">20</a></sup></p></div>
+    <div class="card"><span class="pill">Lithonia · 2026</span><h3>Council hears about dark streets</h3><p>A September 2026 council discussion took up residents' concerns about unlit stretches and the need to sort out which poles belong to Georgia Power.<sup><a href="#s21" data-go="sources">21</a></sup></p></div>
+    <div class="card"><span class="pill">Austell</span><h3>"Ask us after 10 business days"</h3><p>The city's outage page tells residents to contact Public Works for an update if Georgia Power has not repaired a light within 10 business days.<sup><a href="#s22" data-go="sources">22</a></sup></p></div>
+  </div>
+  <p class="small" style="margin-top:10px">We looked for HOA-specific complaints in news, public meeting records and review sites and are citing only what we could trace to a public source. If your community has a documented experience, we would like to hear it.</p>
+
+  <h2>Why it matters</h2>
+  <div class="grid g4">
+    <div class="card tile"><div class="v">3×</div><div class="s">The nighttime traffic fatality rate compared with daytime (FHWA).<sup><a href="#s23" data-go="sources">23</a></sup></div></div>
+    <div class="card tile"><div class="v">76%</div><div class="s">Share of pedestrian deaths that happen at night (FHWA).<sup><a href="#s23" data-go="sources">23</a></sup></div></div>
+    <div class="card tile"><div class="v">42%</div><div class="s">Reduction in nighttime pedestrian-injury crashes from intersection lighting (FHWA).<sup><a href="#s23" data-go="sources">23</a></sup></div></div>
+    <div class="card tile"><div class="v">36%</div><div class="s">Drop in nighttime outdoor serious crime in a randomized New York City lighting trial. The trial used temporary high-output towers, so results may differ for ordinary street lights.<sup><a href="#s24" data-go="sources">24</a></sup></div></div>
+  </div>
+</section>
+
+<!-- ================= HOA ================= -->
+<section class="tab" id="hoa">
+  <h2 style="margin-top:.2em">HOAs, developers, designers and architects</h2>
+  <p>The street lighting decision is made once, at the plat stage, and the association lives with it for decades. An Etrenzik lease gives the developer the same zero-capital start and gives the homeowners a finish line.</p>
+
+  <div class="grid g3">
+    <div class="card win"><h3>For developers</h3><p>No pre-payment and no construction contribution tied up in lighting. In the Dunwoody example that pre-payment was about $8,338 per light.<sup><a href="#s2" data-go="sources">2</a></sup> We install on your site schedule alongside the other dry utilities.</p></div>
+    <div class="card win"><h3>For designers and architects</h3><p>Specify the pole, fixture, color temperature and finish the community calls for. You are not limited to a utility's catalog, and the photometric layout is done to your plan.</p></div>
+    <div class="card win"><h3>For HOA boards</h3><p>A fixed line item for ten years that then drops to energy and upkeep. The association ends up owning an asset instead of renting one.</p></div>
+  </div>
+
+  <h2>What it means per home</h2>
+  <div class="card tablewrap"><table id="homeTable"></table>
+  <p class="small" style="margin-top:8px">Georgia Power column uses the pay-up-front structure at 3% annual increases. Estimates; see Cost breakdown for assumptions.</p></div>
+
+  <h2>Two HOA stories from the public record</h2>
+  <div class="grid g2">
+    <div class="card"><span class="pill">Flowery Branch</span><h3>No payoff date</h3><p>The Gainesville Times reported that the Madison Creek HOA was paying $34.71 per light per month for 18 lights on a contract the developer signed, with no payoff date. Georgia Power offered a reduction of about $3 a light; the city looked at taking the lights over at the lower governmental rate.<sup><a href="#s9" data-go="sources">9</a></sup></p></div>
+    <div class="card"><span class="pill">Cornelia</span><h3>When the developer stops paying</h3><p>Sugar Creek residents asked their city to take over the subdivision's street lights, citing safety, after the developer stopped paying for the service.<sup><a href="#s25" data-go="sources">25</a></sup> Lights that belong to the association are not exposed to that risk.</p></div>
+  </div>
+  <div class="cta"><div><h3>Planning a community?</h3><p>Send the plat. We'll return a lighting layout and a lease quote.</p></div><a class="btn" href="https://www.etrenzik.com" rel="noopener">Request a lighting analysis</a></div>
+</section>
+
+<!-- ================= EDU ================= -->
+<section class="tab" id="edu">
+  <h2 style="margin-top:.2em">Schools and educational facilities</h2>
+  <p>Parking lots, bus loops, walkways and athletic approaches are lit for one reason: students, staff and families use them in the dark. Districts often take the utility's zero-construction-cost offer and then carry the monthly charge indefinitely.</p>
+
+  <div class="grid g2">
+    <div class="card fault"><span class="pill">Sumter County Board of Education · 2019</span><h3>$35 a fixture, every month</h3><p>The Americus Times-Recorder reported a Georgia Power proposal for 93 LED area fixtures on 56 poles at zero construction cost and $35 per fixture per month.<sup><a href="#s26" data-go="sources">26</a></sup> By our arithmetic that is $3,255 a month, or about $39,000 a year, for as long as the lights stay.</p></div>
+    <div class="card win"><h3>The same campus on a 10-year lease</h3><p id="eduCalc"></p><p class="small">Illustrative, using our per-light planning cost for post-top lights; area lighting on taller poles is quoted per site.</p></div>
+  </div>
+
+  <h2>Why a finite lease fits a school budget</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Known end date</h3><p>The obligation is fixed and finishes. After year ten the budget line falls to energy and upkeep.</p></div>
+    <div class="card"><h3>Built for annual appropriations</h3><p>Georgia law sets rules for school systems' multi-year contracts (O.C.G.A. § 20-2-506)<sup><a href="#s15" data-go="sources">15</a></sup>. We structure the lease with your counsel to fit them.</p></div>
+    <div class="card"><h3>Service the campus can count on</h3><p>Repairs are included in the lease with a written response commitment, so a dark bus loop is not waiting in a utility queue.</p></div>
+  </div>
+  <div class="note" style="margin-top:16px">Already under a Georgia Power lighting agreement? See <a href="#" data-go="exit">Already under contract?</a> for the notice provisions we found in posted agreements.</div>
+</section>
+
+<!-- ================= GOV ================= -->
+<section class="tab" id="gov">
+  <h2 style="margin-top:.2em">Cities, counties and public facilities</h2>
+  <p>Georgia governments are Georgia Power's largest lighting customers. The AJC reported in 2016 that the company leased about 400,000 street lights to governments for roughly $80 million a year.<sup><a href="#s12" data-go="sources">12</a></sup> Public meeting packets show what individual projects cost.</p>
+
+  <div class="grid g3">
+    <div class="card fault"><span class="pill">Dunwoody</span><h3>Pre-pay, then pay monthly</h3><p>$200,119 up front for 24 path lights, plus $687.36 a month. A second phase in 2025: about $120,000 for 13 lights, plus $372.32 a month.<sup><a href="#s2" data-go="sources">2</a>,<a href="#s10" data-go="sources">10</a></sup></p></div>
+    <div class="card fault"><span class="pill">Effingham County</span><h3>$142,794 and $535 a month</h3><p>For 25 LED roadway lights at a roundabout, on Georgia Power's 2026 agreement form.<sup><a href="#s11" data-go="sources">11</a></sup></p></div>
+    <div class="card fault"><span class="pill">Savannah</span><h3>$26,305 a month for 1,020 lights</h3><p>A 2026 agreement under which Georgia Power operates the lights; the agenda also shows a $3.8 million equipment price.<sup><a href="#s17" data-go="sources">17</a></sup></p></div>
+  </div>
+
+  <h2>What ownership looks like</h2>
+  <div class="grid g2">
+    <div class="card win"><h3>Other cities have taken their lights back</h3><p>Boulder, Colorado acquired its street lights from its utility in 2024, and Huntington Beach, California bought more than 11,000 from Southern California Edison, both to lower long-run cost and control maintenance.<sup><a href="#s27" data-go="sources">27</a></sup> A lease-to-own system gets a Georgia government to the same place without a bond issue.</p></div>
+    <div class="card win"><h3>Fits Georgia's multi-year contract rules</h3><p>O.C.G.A. § 36-60-13 governs local governments' multi-year lease and purchase contracts, including annual termination and non-appropriation provisions.<sup><a href="#s16" data-go="sources">16</a></sup> We draft the lease with your attorney to comply.</p></div>
+  </div>
+  <div class="note" style="margin-top:16px">Parks, trails, streetscapes, public safety buildings and parking: send us the site and we will price it both ways.</div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="tab" id="sources">
+  <h2 style="margin-top:.2em">Sources and method</h2>
+  <p>Georgia Power figures come from its own tariff sheets and from agreements posted in public meeting packets. Etrenzik figures are planning estimates from published market prices. Reviewed December 2026.</p>
+  <ol class="src">
+    <li id="s1">Georgia Power Lighting Services Agreement (governmental form, 2019), City of Forest Park agenda packet. <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/forestpark-meet-21968bcd0d794f81968207d51c874940/ITEM-Attachment-001-572c3efa1ca649c7a3f9262f1cb234b7.pdf">PDF</a></li>
+    <li id="s2">City of Dunwoody staff memo and Georgia Power proposal, Winters Chapel path lighting, Oct. 24, 2022. <a href="https://jkheneghan.com/city/meetings/2022/Oct/10242022_Winters_Chapel_phase1_Path_lighting.pdf">PDF</a></li>
+    <li id="s3">Georgia Power lighting proposal LP120132, Effingham County agenda attachment. <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/effingham-meet-dbc2671eeecb40e1bd23f41289abe510/ITEM-Attachment-001-1276df7726b94b1da4ea9abea1facd2e.pdf">PDF</a></li>
+    <li id="s4">Lightmart decorative LED pole kits (<a href="https://www.lightmart.com/worthington-led-light-pole-kit-with-standard-acorn-fixture-4-inch-diameter-light-pole-anchor-based/">Worthington</a>, <a href="https://www.lightmart.com/municipal-grade-washington-decorative-pole-kit-single-light/">Washington</a>); LED Lighting Supply <a href="https://www.ledlightingsupply.com/led-outdoor-lights/led-street-lights">street lights</a>. Listed prices, late 2026.</li>
+    <li id="s5">Florida DOT contract T4743 bid tabulation, Oct. 2025 (conductor, pull box and pole unit prices). <a href="https://ftp.fdot.gov/public/file/d3moehd-j0wpkdpkmryq_q/T4743-Bid-Tab.pdf">PDF</a>. Trench cost ranges from contractor cost guides.</li>
+    <li id="s6">City of Sandy Springs Street Light Policy (rev. 2021). <a href="https://up.sandyspringsga.gov/sites/default/files/2022-01/Street%20Light%20Policy_v10222021.pdf">PDF</a></li>
+    <li id="s7">Georgia Power Energy for Outdoor Lighting schedule (EOL-19, June 2026). <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/eol.pdf">PDF</a></li>
+    <li id="s8">Georgia Power lighting tariffs: <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/olng.pdf">OLNG</a>, <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/olg.pdf">OLG</a>, <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/rlg.pdf">RLG</a>; archived <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/business-pdfs/tariffs/2023/OLNG-14.pdf">OLNG-14 (2023)</a>, <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/business-pdfs/tariffs/2023/RLG-4.pdf">RLG-4 (2023)</a>, <a href="https://georgiapower.com/content/dam/georgia-power/pdfs/business-pdfs/tariffs/2025/rlg-8.pdf">RLG-8 (2025)</a>.</li>
+    <li id="s9">Gainesville Times, "Street light law could be changing in Flowery Branch." <a href="https://www.gainesvilletimes.com/news/street-light-law-could-be-changing-in-flowery-branch/">Article</a></li>
+    <li id="s10">City of Dunwoody staff memo, Old Spring House lighting, Sept. 29, 2025. <a href="https://www.jkheneghan.com/city/meetings/2025/09/09292025_Lighting_OldSpringHouse_Georgia_Power.pdf">PDF</a></li>
+    <li id="s11">Georgia Power Lighting Services Agreement (governmental form, Jan. 2026), Effingham County agenda packet. <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/effingham-meet-95b12bc6a0e54052bf95f6a9d51a9f65/ITEM-Attachment-001-3ffce1fa35e54699970fd0bdbf071970.pdf">PDF</a></li>
+    <li id="s12">Atlanta Journal-Constitution, "Revolutionary street lights save bundles, but not for cities," May 6, 2016. <a href="https://www.ajc.com/business/revolutionary-street-lights-save-bundles-but-not-for-cities/53ARG9Es9TzWaX4dyjKR6L/">Article</a></li>
+    <li id="s13">City of Woodbine council agenda, May 5, 2025. <a href="https://woodbinegeorgia.net/wp-content/uploads/2025/11/Agenda-5-5-2025.pdf">PDF</a></li>
+    <li id="s14">O.C.G.A. § 44-3-101. <a href="https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-101/">Text</a></li>
+    <li id="s15">O.C.G.A. § 20-2-506. <a href="https://codes.findlaw.com/ga/title-20-education/ga-code-sect-20-2-506/">Text</a></li>
+    <li id="s16">O.C.G.A. § 36-60-13. <a href="https://codes.findlaw.com/ga/title-36-local-government/ga-code-sect-36-60-13/">Text</a></li>
+    <li id="s17">City of Savannah council agenda, May 14, 2026, Lighting Services Agreement exhibit (draft). <a href="https://agenda.savannahga.gov/publishing/may-14-2026-city-council-regular-meeting/1581_12310.html">Agenda item</a></li>
+    <li id="s18">City of Valdosta service request quoting a Georgia Power outage confirmation, Aug. 2022. <a href="https://seeclickfix.com/issues/12974493">Record</a></li>
+    <li id="s19">City of Smyrna service request #17907948. <a href="https://seeclickfix.com/issues/17907948">Record</a></li>
+    <li id="s20">Atlanta Journal-Constitution, "Atlanta doesn't know where all of its streetlights are, audit finds," Apr. 27, 2022. <a href="https://www.ajc.com/news/atlanta-news/atlanta-doesnt-know-where-all-of-its-streetlights-are-audit-finds/SHZHTT3OLJCETPS5LM4CYBCWTE/">Article</a></li>
+    <li id="s21">Lithonia City Council meeting summary, Sept. 10, 2026 (Citizen Portal). <a href="https://citizenportal.ai/articles/9927924/georgia/dekalb-county/lithonia/council-hears-resident-concerns-about-dark-streets-and-overgrown-trees-to-follow-up-with-georgia-power">Summary</a></li>
+    <li id="s22">City of Austell, Report Outdoor Lighting Outage. <a href="https://austellga.gov/ReportOutdoorLightingOutage.aspx">Page</a></li>
+    <li id="s23">Federal Highway Administration, Every Day Counts: Nighttime Visibility for Safety. <a href="https://www.fhwa.dot.gov/innovation/everydaycounts/edc_7/nighttime_visibility.cfm">Page</a></li>
+    <li id="s24">Chalfin, Hansen, Lerner and Parker, "Reducing Crime Through Environmental Design," NBER Working Paper 25798. <a href="https://www.nber.org/papers/w25798">Paper</a></li>
+    <li id="s25">Cornelia city meeting summary, Sugar Creek street lights (Citizen Portal). <a href="https://citizenportal.ai/articles/10845822/georgia/habersham-county/cornelia/sugar-creek-residents-ask-cornelia-to-take-over-streetlights-cite-safety-concerns">Summary</a></li>
+    <li id="s26">Americus Times-Recorder, July 10, 2019. <a href="https://www.americustimesrecorder.com/2019/07/10/board-of-education-to-make-important-decisions-thursday/">Article</a></li>
+    <li id="s27">City of Boulder <a href="https://bouldercolorado.gov/projects/streetlight-acquisition">streetlight acquisition</a>; U.S. DOE Better Buildings, <a href="https://betterbuildingssolutioncenter.energy.gov/huntington-beach-ca">Huntington Beach</a>.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Figures on this site are illustrative planning estimates, not a quote or an offer of financing. Actual lease payments depend on site conditions, equipment selection and credit approval. Georgia Power figures are taken from the public documents cited and may not reflect your agreement or current pricing. Nothing here is legal advice; consult your attorney before ending any contract.</p>
+  <p>Etrenzik is not affiliated with Georgia Power Company. Georgia Power is a trademark of its owner.</p>
+  <p>© 2026 Etrenzik</p>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const usd2=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- model ---------- */
+const ITEMS=[['Pole + LED post-top kit, photocell, freight',1750],['Concrete foundation',550],['Set pole and mount fixture',650],['Trench, conduit and wire (about 150 ft)',2100],['Service point, pull boxes, controls',350],['Engineering, permits, project management',400]];
+const HARD=ITEMS.reduce((a,i)=>a+i[1],0);
+const RESERVE=400, MARGIN=0.18, LEASE_FACTOR=0.012133, YEARS=25, TERM=10;
+const ENERGY0=2.75, UPKEEP0=50, UPKEEP_ESC=0.025, REFIT_YEAR=18, REFIT=450;
+const SIZES={small:{name:'Small',homes:50,lights:18,scale:1},large:{name:'Large',homes:300,lights:105,scale:0.94}};
+const GP={prepay:{up:8338,mo:28.64},zero:{up:0,mo:76.90}};
+
+function financed(scale){return (HARD*scale+RESERVE)*(1+MARGIN);}
+function payment(scale){return Math.round(financed(scale)*LEASE_FACTOR);}
+// cumulative cost per light, index 0..25
+function usSeries(scale,esc){const p=payment(scale);let c=0,out=[0];
+  for(let y=1;y<=YEARS;y++){ if(y<=TERM)c+=p*12; c+=ENERGY0*12*Math.pow(1+esc,y-1);
+    if(y>TERM)c+=UPKEEP0*Math.pow(1+UPKEEP_ESC,y-1); if(y===REFIT_YEAR)c+=REFIT; out.push(c);} return out;}
+function gpSeries(up,mo,esc){let c=up,out=[up];for(let y=1;y<=YEARS;y++){c+=mo*12*Math.pow(1+esc,y-1);out.push(c);}return out;}
+function afterMonthly(esc){return ENERGY0*Math.pow(1+esc,TERM)+UPKEEP0*Math.pow(1+UPKEEP_ESC,TERM)/12;}
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('.tabrow button')];
+function go(id,scroll){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(scroll!==false)document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'});
+  history.replaceState(null,'','#'+id);}
+tabs.forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
+  const t=a.dataset.go; const h=a.getAttribute('href'); e.preventDefault(); go(t);
+  if(h&&h.length>1){const el=document.querySelector(h); if(el)setTimeout(()=>el.scrollIntoView({block:'center'}),80);}}));
+const start=location.hash.slice(1); if(start&&document.getElementById(start)&&document.getElementById(start).classList.contains('tab'))go(start,false);
+
+/* ---------- snapshot ---------- */
+let size='small', gpk='prepay';
+function seg(id,key,set){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');set(b.dataset[key]);renderSnap();});}
+seg('sizeSeg','size',v=>size=v); seg('gpSeg','gp',v=>gpk=v);
+$('esc').oninput=renderSnap;
+
+function renderSnap(){
+  const S=SIZES[size], G=GP[gpk], esc=+$('esc').value/100; $('escLbl').textContent=(+$('esc').value)+'%';
+  const us=usSeries(S.scale,esc).map(v=>v*S.lights), gp=gpSeries(G.up,G.mo,esc).map(v=>v*S.lights);
+  const save=gp[YEARS]-us[YEARS], pay=payment(S.scale);
+  $('hSave').textContent=usd(save);
+  $('hSaveSub').textContent=Math.round(save/gp[YEARS]*100)+'% less than the Georgia Power agreement over 25 years, for a '+S.homes+'-home subdivision with '+S.lights+' lights. About '+usd(save/S.homes)+' per home.';
+  $('hUpGp').textContent=G.up?usd(G.up*S.lights):'$0';
+  $('tPay').textContent=usd(pay*S.lights)+'/mo';
+  $('tPaySub').textContent=usd(pay)+' per light, about '+usd(pay*S.lights/S.homes)+' per home per month, for 120 months';
+  $('tAfter').textContent='about '+usd(afterMonthly(esc));
+  $('tAfterGp').textContent=usd2(G.mo*Math.pow(1+esc,TERM));
+  $('tTot').textContent=usd(us[YEARS]); $('tTotGp').textContent=usd(gp[YEARS]);
+  drawChart(us,gp);
+  let h='<tr><th>Year</th><th class="n">Etrenzik</th><th class="n">Georgia Power</th><th class="n">Difference</th></tr>';
+  for(let y=0;y<=YEARS;y++)h+='<tr><td>'+(y?y:'Start')+'</td><td class="n">'+usd(us[y])+'</td><td class="n">'+usd(gp[y])+'</td><td class="n">'+usd(gp[y]-us[y])+'</td></tr>';
+  $('yearTable').innerHTML=h;
+}
+
+/* ---------- chart ---------- */
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function shortUsd(v){return v>=1e6?'$'+(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?'$'+Math.round(v/1e3)+'k':'$'+v;}
+function drawChart(us,gp){
+  const W=760,H=360,L=58,R=118,T=16,B=40, pw=W-L-R, ph=H-T-B;
+  const max=niceMax(Math.max(us[YEARS],gp[YEARS])*1.02);
+  const x=y=>L+pw*y/YEARS, yy=v=>T+ph*(1-v/max);
+  let s='';
+  for(let i=0;i<=4;i++){const v=max*i/4;s+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="'+(i?'#e1e0d9':'#c3c2b7')+'"/><text x="'+(L-8)+'" y="'+(yy(v)+4)+'" text-anchor="end" font-size="12" fill="#898781">'+shortUsd(v)+'</text>';}
+  for(let y=0;y<=YEARS;y+=5)s+='<text x="'+x(y)+'" y="'+(H-B+18)+'" text-anchor="middle" font-size="12" fill="#898781">'+(y?'Yr '+y:'Start')+'</text>';
+  s+='<line x1="'+x(TERM)+'" x2="'+x(TERM)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="#c3c2b7" stroke-dasharray="4 4"/><text x="'+(x(TERM)+6)+'" y="'+(T+12)+'" font-size="12" fill="#52514e">Lease ends</text>';
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+yy(v).toFixed(1)).join(' ');
+  s+='<path d="'+path(gp)+'" fill="none" stroke="#eb6834" stroke-width="2.5" stroke-linejoin="round"/><path d="'+path(us)+'" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-linejoin="round"/>';
+  let yu=yy(us[YEARS]), yg=yy(gp[YEARS]); if(Math.abs(yu-yg)<30){const mid=(yu+yg)/2; if(yu<yg){yu=mid-15;yg=mid+15;}else{yg=mid-15;yu=mid+15;}}
+  s+='<circle cx="'+x(YEARS)+'" cy="'+yy(gp[YEARS])+'" r="4" fill="#eb6834"/><circle cx="'+x(YEARS)+'" cy="'+yy(us[YEARS])+'" r="4" fill="#2a78d6"/>';
+  s+='<text x="'+(x(YEARS)+10)+'" y="'+(yg-1)+'" font-size="12" fill="#52514e">Georgia Power</text><text x="'+(x(YEARS)+10)+'" y="'+(yg+13)+'" font-size="13" font-weight="700" fill="#0b0b0b">'+usd(gp[YEARS])+'</text>';
+  s+='<text x="'+(x(YEARS)+10)+'" y="'+(yu-1)+'" font-size="12" fill="#52514e">Etrenzik</text><text x="'+(x(YEARS)+10)+'" y="'+(yu+13)+'" font-size="13" font-weight="700" fill="#0b0b0b">'+usd(us[YEARS])+'</text>';
+  s+='<g id="hov" style="display:none"><line id="hl" y1="'+T+'" y2="'+(T+ph)+'" stroke="#898781"/><circle id="hg" r="5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><circle id="hu" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/></g>';
+  s+='<rect id="hit" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent"/>';
+  const svg=$('chart'); svg.innerHTML=s;
+  const hit=svg.querySelector('#hit'), hov=svg.querySelector('#hov'), tip=$('tip');
+  function move(e){const r=svg.getBoundingClientRect(); const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    const yr=Math.max(0,Math.min(YEARS,Math.round((cx/r.width*W-L)/pw*YEARS)));
+    hov.style.display=''; svg.querySelector('#hl').setAttribute('x1',x(yr)); svg.querySelector('#hl').setAttribute('x2',x(yr));
+    const g=svg.querySelector('#hg'),u=svg.querySelector('#hu'); g.setAttribute('cx',x(yr));g.setAttribute('cy',yy(gp[yr]));u.setAttribute('cx',x(yr));u.setAttribute('cy',yy(us[yr]));
+    tip.innerHTML='<b>'+(yr?'Through year '+yr:'Day one')+'</b><span class="dot gp"></span>Georgia Power '+usd(gp[yr])+'<br><span class="dot us"></span>Etrenzik '+usd(us[yr])+'<br><span style="color:#52514e">Difference '+usd(gp[yr]-us[yr])+'</span>';
+    tip.style.display='block'; const px=x(yr)/W*r.width; tip.style.left=Math.min(Math.max(px+12,0),r.width-200)+'px'; tip.style.top='20px';}
+  hit.addEventListener('mousemove',move); hit.addEventListener('touchstart',move,{passive:true}); hit.addEventListener('touchmove',move,{passive:true});
+  hit.addEventListener('mouseleave',()=>{hov.style.display='none';tip.style.display='none';});
+}
+
+/* ---------- cost tab ---------- */
+(function(){
+  const rows=ITEMS.concat([['10-year service reserve',RESERVE],['Overhead and margin',Math.round((HARD+RESERVE)*MARGIN)]]);
+  const mx=Math.max(...rows.map(r=>r[1]));
+  $('costBars').innerHTML=rows.map(r=>'<div class="row"><span>'+r[0]+'</span><span class="track"><span class="bar" style="display:block;width:'+(r[1]/mx*100)+'%" title="'+usd(r[1])+'"></span></span><span class="n">'+usd(r[1])+'</span></div>').join('')
+   +'<div class="row" style="border-top:1px solid var(--axis);padding-top:8px;font-weight:700"><span>Total carried by the lease</span><span class="track"></span><span class="n">'+usd(financed(1))+'</span></div>'
+   +'<div class="row" style="font-weight:700"><span>Lease payment, 120 months</span><span class="track"></span><span class="n">'+usd(payment(1))+'/mo</span></div>';
+  const esc=0.03, G=GP.prepay; let h='<tr><th></th><th class="n">Small</th><th class="n">Large</th></tr>';
+  const col=f=>['small','large'].map(k=>'<td class="n">'+f(SIZES[k])+'</td>').join('');
+  const tot=(S,a)=>a[YEARS]*S.lights;
+  h+='<tr><td>Homes</td>'+col(S=>S.homes)+'</tr><tr><td>Post-top lights</td>'+col(S=>S.lights)+'</tr>';
+  h+='<tr><td>Installed cost carried by lease</td>'+col(S=>usd(financed(S.scale)*S.lights))+'</tr>';
+  h+='<tr><td>Etrenzik lease, per month (10 yrs)</td>'+col(S=>usd(payment(S.scale)*S.lights))+'</tr>';
+  h+='<tr><td>Etrenzik lease, total of payments</td>'+col(S=>usd(payment(S.scale)*S.lights*120))+'</tr>';
+  h+='<tr><td>Etrenzik, 25-year total incl. energy and upkeep</td>'+col(S=>usd(tot(S,usSeries(S.scale,esc))))+'</tr>';
+  h+='<tr><td>Georgia Power, due up front</td>'+col(S=>usd(G.up*S.lights))+'</tr>';
+  h+='<tr><td>Georgia Power, first-year monthly</td>'+col(S=>usd(G.mo*S.lights))+'</tr>';
+  h+='<tr><td>Georgia Power, 25-year total</td>'+col(S=>usd(tot(S,gpSeries(G.up,G.mo,esc))))+'</tr>';
+  h+='<tr style="font-weight:700"><td>25-year savings</td>'+col(S=>usd(tot(S,gpSeries(G.up,G.mo,esc))-tot(S,usSeries(S.scale,esc))))+'</tr>';
+  $('sizeTable').innerHTML=h;
+  let t='<tr><th></th><th class="n">Small (50 homes)</th><th class="n">Large (300 homes)</th></tr>';
+  t+='<tr><td>Etrenzik: per home per month, years 1–10</td>'+col(S=>usd2((payment(S.scale)+ENERGY0)*S.lights/S.homes))+'</tr>';
+  t+='<tr><td>Etrenzik: per home per month, year 11</td>'+col(S=>usd2(afterMonthly(esc)*S.lights/S.homes))+'</tr>';
+  t+='<tr><td>Georgia Power: up front per home</td>'+col(S=>usd(G.up*S.lights/S.homes))+'</tr>';
+  t+='<tr><td>Georgia Power: per home per month, year 1</td>'+col(S=>usd2(G.mo*S.lights/S.homes))+'</tr>';
+  t+='<tr><td>Georgia Power: per home per month, year 25</td>'+col(S=>usd2(G.mo*Math.pow(1+esc,24)*S.lights/S.homes))+'</tr>';
+  t+='<tr style="font-weight:700"><td>25-year savings per home</td>'+col(S=>usd((tot(S,gpSeries(G.up,G.mo,esc))-tot(S,usSeries(S.scale,esc)))/S.homes))+'</tr>';
+  $('homeTable').innerHTML=t;
+  const n=93,p=payment(0.94);
+  $('eduCalc').innerHTML='For the same 93 lights, an Etrenzik lease at about '+usd(p)+' per light would run roughly '+usd(p*n)+' a month for ten years and then stop. Over 25 years at 3% utility increases, the $35-a-fixture arrangement totals about <b>'+usd(gpSeries(0,35,.03)[25]*n)+'</b>; the lease, including energy and upkeep, about <b>'+usd(usSeries(0.94,.03)[25]*n)+'</b>.';
+})();
+
+function verdict(diff,elV,elS,extra){
+  if(diff>=0){elV.textContent=usd(diff)+' saved';elV.style.color='var(--good)';elS.textContent='with Etrenzik over 25 years'+extra;}
+  else{elV.textContent=usd(-diff)+' more';elV.style.color='var(--ink)';elS.textContent='with Etrenzik over 25 years on cost alone'+extra;}
+}
+function calc(){
+  const n=Math.max(1,+$('cLights').value||1), up=+$('cUp').value||0, mo=+$('cMo').value||0, esc=(+$('cEsc').value||0)/100;
+  const u=usSeries(1,esc)[YEARS]*n, g=gpSeries(up,mo,esc)[YEARS]*n;
+  $('cUs').textContent=usd(u); $('cUsSub').textContent='$0 up front, '+usd(payment(1)*n)+'/mo for 10 years';
+  $('cGp').textContent=usd(g); $('cGpSub').textContent=usd(up*n)+' up front, '+usd(mo*n)+'/mo to start, no end date';
+  verdict(g-u,$('cDiff'),$('cDiffSub'),'');
+}
+['cLights','cUp','cMo','cEsc'].forEach(i=>$(i).oninput=calc);
+function exitCalc(){
+  const n=Math.max(1,+$('xLights').value||1), mo=+$('xMo').value||0, esc=(+$('xEsc').value||0)/100;
+  const u=usSeries(1,esc)[YEARS], g=gpSeries(0,mo,esc)[YEARS];
+  const be=u/(gpSeries(0,1,esc)[YEARS]);
+  $('xStay').textContent=usd(g*n); $('xSwitch').textContent=usd(u*n);
+  $('xSwitchSub').textContent=usd(payment(1)*n)+'/mo for 10 years, then about '+usd(afterMonthly(esc)*n)+'/mo';
+  verdict((g-u)*n,$('xDiff'),$('xDiffSub'),'. Break-even is about '+usd2(be)+' per light per month.');
+}
+['xLights','xMo','xEsc'].forEach(i=>$(i).oninput=exitCalc);
+renderSnap(); calc(); exitCalc();
+})();
+</script>
+</body>
+</html>
