@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Etrenzik Community Lighting | Own your street lights in 10 years</title>
-<meta name="description" content="A 10-year LED street lighting lease for Georgia HOAs, schools and governments. Compare the 25-year cost against a utility lighting agreement that never ends.">
+<meta name="description" content="A 10-year LED street lighting lease for Georgia and Tennessee HOAs, schools and governments. Compare the 25-year cost against a utility lighting agreement that never ends.">
 <style>
 :root{
   --night:#0b1626; --night2:#13243b; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
@@ -123,7 +123,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <div class="wrap hero-grid">
     <div>
       <h1>Pay for your street lights for <em>10 years</em>. Not forever.</h1>
-      <p class="lead">Etrenzik designs, installs and services LED street lighting for Georgia communities on a 10-year lease with nothing due up front. When the lease ends, the payments end and the lights are yours. A utility lighting agreement renews month after month with no finish line.</p>
+      <p class="lead">Etrenzik designs, installs and services LED street lighting for Georgia and Tennessee communities on a 10-year lease with nothing due up front. When the lease ends, the payments end and the lights are yours. A utility lighting agreement renews month after month with no finish line.</p>
       <p><a class="btn" href="#" data-go="snapshot">See the 25-year comparison</a></p>
     </div>
     <svg viewBox="0 0 520 300" role="img" aria-label="Illustration of a lit residential street at night">
@@ -149,9 +149,10 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   <div class="wrap tabrow" role="tablist">
     <button role="tab" data-tab="snapshot" aria-selected="true">Savings snapshot</button>
     <button role="tab" data-tab="costs">Cost breakdown</button>
-    <button role="tab" data-tab="program">The Georgia Power program</button>
+    <button role="tab" data-tab="program">Utility programs</button>
     <button role="tab" data-tab="exit">Already under contract?</button>
     <button role="tab" data-tab="service">Service &amp; safety</button>
+    <button role="tab" data-tab="fixtures">Fixtures &amp; dark sky</button>
     <button role="tab" data-tab="hoa">HOAs &amp; developers</button>
     <button role="tab" data-tab="edu">Schools</button>
     <button role="tab" data-tab="gov">Government</button>
@@ -164,7 +165,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 <!-- ================= SNAPSHOT ================= -->
 <section class="tab on" id="snapshot">
   <h2 style="margin-top:.2em">The 25-year snapshot</h2>
-  <p>Same neighborhood, same number of decorative LED post-top lights, two ways to pay. Pick a subdivision size and the Georgia Power structure to compare.</p>
+  <p>Same neighborhood, same number of decorative LED post-top lights, two ways to pay. The worked example uses Georgia Power, because its contracts are posted publicly. Tennessee utility lighting leases follow the same pattern; put your own utility's numbers into the calculator under <a href="#" data-go="costs">Cost breakdown</a>.</p>
 
   <div class="controls">
     <div><div class="small">Subdivision</div>
@@ -233,17 +234,18 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     </div>
   </div>
 
-  <h2>Run your own numbers</h2>
+  <h2>Run your own numbers, for any Georgia or Tennessee utility</h2>
+  <p class="small">Defaults are the Georgia Power pay-up-front example. Replace them with the figures from your own utility quote or bill.</p>
   <div class="card">
     <div class="controls">
       <label class="f">Number of lights<input type="number" id="cLights" value="40" min="1"></label>
-      <label class="f">Georgia Power up-front, per light ($)<input type="number" id="cUp" value="8338" min="0"></label>
-      <label class="f">Georgia Power monthly, per light ($)<input type="number" id="cMo" value="28.64" min="0" step="0.01"></label>
+      <label class="f">Your utility: up-front, per light ($)<input type="number" id="cUp" value="8338" min="0"></label>
+      <label class="f">Your utility: monthly, per light ($)<input type="number" id="cMo" value="28.64" min="0" step="0.01"></label>
       <label class="f">Utility increases per year (%)<input type="number" id="cEsc" value="3" min="0" max="10" step="0.5"></label>
     </div>
     <div class="grid g3">
       <div class="tile"><div class="k"><span class="dot us"></span>Etrenzik, 25 years</div><div class="v" id="cUs"></div><div class="s" id="cUsSub"></div></div>
-      <div class="tile"><div class="k"><span class="dot gp"></span>Georgia Power, 25 years</div><div class="v" id="cGp"></div><div class="s" id="cGpSub"></div></div>
+      <div class="tile"><div class="k"><span class="dot gp"></span>Your utility, 25 years</div><div class="v" id="cGp"></div><div class="s" id="cGpSub"></div></div>
       <div class="tile"><div class="k">Difference</div><div class="v" id="cDiff"></div><div class="s" id="cDiffSub"></div></div>
     </div>
   </div>
@@ -260,7 +262,10 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 
 <!-- ================= PROGRAM ================= -->
 <section class="tab" id="program">
-  <h2 style="margin-top:.2em">How Georgia Power's lighting program works</h2>
+  <h2 style="margin-top:.2em">How utility lighting programs work</h2>
+  <p>Across Georgia and Tennessee, the default way to light a new street is to let the electric utility do it. The utility installs and owns the poles and fixtures, and the community pays a charge per light every month for as long as the lights stand. In Georgia that usually means Georgia Power or an electric membership cooperative. In Tennessee it means your local power company: Nashville Electric Service, Memphis Light, Gas and Water, Knoxville Utilities Board, EPB in Chattanooga, Middle Tennessee Electric and the other distributors of TVA power, many of which publish a leased outdoor lighting rate.<sup><a href="#s29" data-go="sources">29</a></sup></p>
+  <div class="note" style="margin-bottom:18px"><b>Tennessee communities:</b> rates and terms differ from one local power company to the next, and we have not reviewed every one. The questions to ask are the same: who owns the equipment, whether the monthly charge ever ends, what the repair commitment is, and how the rate can change. Send us your agreement or rate sheet and we will run the same 25-year comparison shown here.</div>
+  <h2>Case study: Georgia Power</h2>
   <p>We read Georgia Power's current lighting tariffs and the Lighting Services Agreements that Georgia cities and counties have posted in public meeting packets. This is what those documents say.</p>
 
   <div class="flow gpflow">
@@ -309,15 +314,15 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 
 <!-- ================= EXIT ================= -->
 <section class="tab" id="exit">
-  <h2 style="margin-top:.2em">Already in a Georgia Power lighting agreement?</h2>
-  <p>You may have more room to leave than you think. The exit is written into the agreement itself: once the initial term is over, the documents we reviewed let either side end it with written notice. We help you use that provision properly and have new lights standing before the old ones come down.</p>
+  <h2 style="margin-top:.2em">Already in a utility lighting agreement?</h2>
+  <p>You may have more room to leave than you think. The exit is usually written into the agreement itself. In the Georgia Power documents we reviewed, once the initial term is over either side can end it with written notice. Tennessee local power companies set their own terms, so the first step there is reading yours. We help you use that provision properly and have new lights standing before the old ones come down.</p>
 
   <div class="flow">
-    <div class="step"><b>Find the agreement</b><p>Send us your Lighting Services Agreement or a recent bill. We identify which form or tariff you are on.</p></div>
+    <div class="step"><b>Find the agreement</b><p>Send us your lighting agreement or a recent bill, from Georgia Power or any Georgia or Tennessee utility. We identify which form or tariff you are on.</p></div>
     <div class="step"><b>Check the initial term</b><p>Posted governmental agreements show a one-month initial term, then month to month. Older tariff service carries a two- to five-year minimum.<sup><a href="#s1" data-go="sources">1</a>,<a href="#s8" data-go="sources">8</a></sup></p></div>
     <div class="step"><b>Confirm the notice period</b><p>Thirty days' written notice under the agreement form and most tariffs; six months under the governmental roadway tariff.<sup><a href="#s8" data-go="sources">8</a></sup></p></div>
     <div class="step"><b>We build first</b><p>Etrenzik installs and energizes the new system, so the neighborhood is never dark.</p></div>
-    <div class="step"><b>Give notice, start the clock</b><p>Georgia Power removes its equipment. Your 10-year lease begins, and it has an end.</p></div>
+    <div class="step"><b>Give notice, start the clock</b><p>The utility removes its equipment. Your 10-year lease begins, and it has an end.</p></div>
   </div>
 
   <div class="note"><b>Read before you act.</b> Ending an agreement before its initial term is over, or without proper notice, is treated as a default, and Georgia Power may bill what is owed for the rest of the term.<sup><a href="#s1" data-go="sources">1</a></sup> Time the exit for after the initial term. Georgia Power owns its poles and fixtures and will remove them, so a switch means a new system. Agreement terms vary, and the HOA and developer form was not among the public documents we found. This page is general information, not legal advice; have your attorney review your agreement.</div>
@@ -330,7 +335,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
       <label class="f">Utility increases per year (%)<input type="number" id="xEsc" value="3" min="0" max="10" step="0.5"></label>
     </div>
     <div class="grid g3">
-      <div class="tile"><div class="k"><span class="dot gp"></span>Stay, next 25 years</div><div class="v" id="xStay"></div><div class="s">and still paying in year 26</div></div>
+      <div class="tile"><div class="k"><span class="dot gp"></span>Stay with the utility, next 25 years</div><div class="v" id="xStay"></div><div class="s">and still paying in year 26</div></div>
       <div class="tile"><div class="k"><span class="dot us"></span>Switch to an Etrenzik lease</div><div class="v" id="xSwitch"></div><div class="s" id="xSwitchSub"></div></div>
       <div class="tile"><div class="k">Result</div><div class="v" id="xDiff"></div><div class="s" id="xDiffSub"></div></div>
     </div>
@@ -348,7 +353,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 <!-- ================= SERVICE ================= -->
 <section class="tab" id="service">
   <h2 style="margin-top:.2em">A dark street light is a safety problem</h2>
-  <p>Lighting only does its job when it is on. The question to ask any lighting provider is simple: when a light goes out, what does the contract oblige them to do, and by when?</p>
+  <p>Lighting only does its job when it is on. The question to ask any lighting provider, in Georgia or Tennessee, is simple: when a light goes out, what does the contract oblige them to do, and by when?</p>
 
   <div class="grid g2">
     <div class="card fault">
@@ -391,14 +396,64 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
   </div>
 </section>
 
+<!-- ================= FIXTURES ================= -->
+<section class="tab" id="fixtures">
+  <h2 style="margin-top:.2em">Fixtures, poles and dark-sky lighting</h2>
+  <p>Good street lighting puts light on the pavement and the sidewalk and nowhere else. Light that goes up or sideways is glare in a driver's eyes, a glow in a bedroom window and money spent lighting the sky. Because you choose the equipment on an Etrenzik lease, you can choose to do it right.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <svg viewBox="0 0 520 250" role="img" aria-label="Diagram comparing an unshielded street light that throws light upward with a shielded one that aims light down" style="width:100%;height:auto">
+        <rect width="520" height="250" rx="12" fill="#0b1626"/>
+        <g fill="#fff" opacity=".75"><circle cx="300" cy="24" r="1.2"/><circle cx="350" cy="50" r="1"/><circle cx="420" cy="20" r="1.3"/><circle cx="480" cy="60" r="1"/><circle cx="390" cy="70" r=".9"/><circle cx="455" cy="36" r=".9"/><circle cx="325" cy="88" r=".8"/></g>
+        <line x1="260" y1="12" x2="260" y2="238" stroke="#40536f" stroke-dasharray="4 5"/>
+        <circle cx="130" cy="92" r="88" fill="#ffd27a" opacity=".22"/>
+        <rect x="127" y="100" width="6" height="110" fill="#5f7393"/><circle cx="130" cy="92" r="13" fill="#ffe3a6"/>
+        <polygon points="390,96 300,210 480,210" fill="#ffd27a" opacity=".3"/>
+        <rect x="387" y="100" width="6" height="110" fill="#5f7393"/><path d="M370 96h40l-8-16h-24z" fill="#5f7393"/><rect x="378" y="96" width="24" height="4" fill="#ffe3a6"/>
+        <rect x="0" y="210" width="520" height="40" fill="#0a1220"/>
+        <text x="130" y="234" text-anchor="middle" fill="#d5dbe6" font-size="13" font-family="system-ui,sans-serif">Unshielded: glare and sky glow</text>
+        <text x="390" y="234" text-anchor="middle" fill="#d5dbe6" font-size="13" font-family="system-ui,sans-serif">Shielded: light where it is needed</text>
+      </svg>
+    </div>
+    <div class="card win">
+      <h3>The five principles of responsible outdoor lighting</h3>
+      <p class="small">Published jointly by DarkSky International and the Illuminating Engineering Society.<sup><a href="#s28" data-go="sources">28</a></sup></p>
+      <table>
+        <tr><td><b>Useful</b></td><td>Every light has a clear purpose.</td></tr>
+        <tr><td><b>Targeted</b></td><td>Shielded and aimed down, with no spill past where it is needed.</td></tr>
+        <tr><td><b>Low level</b></td><td>No brighter than the task requires.</td></tr>
+        <tr><td><b>Controlled</b></td><td>Dimmed or switched by timers and sensors when full output is not needed.</td></tr>
+        <tr><td><b>Warm-colored</b></td><td>Warmer color temperatures, with less blue light.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>What that means for your community</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Safer, not just brighter</h3><p>Shielded fixtures cut glare, so drivers and walkers see the street instead of the lamp.</p></div>
+    <div class="card"><h3>Better neighbors</h3><p>Less light trespass into homes and yards, and a night sky residents can still see.</p></div>
+    <div class="card"><h3>Ready for local rules</h3><p>Many cities and counties write shielding and color-temperature limits into their lighting ordinances. We design to yours.</p></div>
+  </div>
+  <p class="small" style="margin-top:10px">Ask us for fully shielded fixtures in warm color temperatures, and for DarkSky Approved models where the design calls for them.</p>
+
+  <h2>Browse fixture and pole selections</h2>
+  <p>Fixtures and poles for Etrenzik lighting projects are available through Discount Kings. Browse the outdoor selection, then tell us what you like and we will build it into your layout and lease quote.</p>
+  <div class="grid g2">
+    <a class="card" style="text-decoration:none;color:inherit" href="https://discountkings.net/lighting/category/outdoor" target="_blank" rel="noopener"><span class="pill">Discount Kings</span><h3>Outdoor fixtures &rarr;</h3><p>Post lights, area lights, wall and pole-mount fixtures across hundreds of product lines.</p></a>
+    <a class="card" style="text-decoration:none;color:inherit" href="https://discountkings.net/search?v=lighting&amp;q=light+pole" target="_blank" rel="noopener"><span class="pill">Discount Kings</span><h3>Light poles &rarr;</h3><p>Search the Discount Kings catalog for poles and pole-mount hardware.</p></a>
+  </div>
+  <div class="cta"><div><h3>Found a fixture you like?</h3><p>Send us the part number and your site plan for a layout and lease quote.</p></div><a class="btn" href="https://www.etrenzik.com" rel="noopener">Request a lighting analysis</a></div>
+</section>
+
 <!-- ================= HOA ================= -->
 <section class="tab" id="hoa">
   <h2 style="margin-top:.2em">HOAs, developers, designers and architects</h2>
-  <p>The street lighting decision is made once, at the plat stage, and the association lives with it for decades. An Etrenzik lease gives the developer the same zero-capital start and gives the homeowners a finish line.</p>
+  <p>In Georgia and Tennessee alike, the street lighting decision is made once, at the plat stage, and the association lives with it for decades. An Etrenzik lease gives the developer the same zero-capital start and gives the homeowners a finish line.</p>
 
   <div class="grid g3">
     <div class="card win"><h3>For developers</h3><p>No pre-payment and no construction contribution tied up in lighting. In the Dunwoody example that pre-payment was about $8,338 per light.<sup><a href="#s2" data-go="sources">2</a></sup> We install on your site schedule alongside the other dry utilities.</p></div>
-    <div class="card win"><h3>For designers and architects</h3><p>Specify the pole, fixture, color temperature and finish the community calls for. You are not limited to a utility's catalog, and the photometric layout is done to your plan.</p></div>
+    <div class="card win"><h3>For designers and architects</h3><p>Specify the pole, fixture, color temperature and finish the community calls for. You are not limited to a utility's catalog, and the photometric layout is done to your plan. See <a href="#" data-go="fixtures">Fixtures &amp; dark sky</a>.</p></div>
     <div class="card win"><h3>For HOA boards</h3><p>A fixed line item for ten years that then drops to energy and upkeep. The association ends up owning an asset instead of renting one.</p></div>
   </div>
 
@@ -430,13 +485,13 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     <div class="card"><h3>Built for annual appropriations</h3><p>Georgia law sets rules for school systems' multi-year contracts (O.C.G.A. § 20-2-506)<sup><a href="#s15" data-go="sources">15</a></sup>. We structure the lease with your counsel to fit them.</p></div>
     <div class="card"><h3>Service the campus can count on</h3><p>Repairs are included in the lease with a written response commitment, so a dark bus loop is not waiting in a utility queue.</p></div>
   </div>
-  <div class="note" style="margin-top:16px">Already under a Georgia Power lighting agreement? See <a href="#" data-go="exit">Already under contract?</a> for the notice provisions we found in posted agreements.</div>
+  <div class="note" style="margin-top:16px">Already under a utility lighting agreement? See <a href="#" data-go="exit">Already under contract?</a> for the notice provisions we found in posted agreements.</div>
 </section>
 
 <!-- ================= GOV ================= -->
 <section class="tab" id="gov">
   <h2 style="margin-top:.2em">Cities, counties and public facilities</h2>
-  <p>Georgia governments are Georgia Power's largest lighting customers. The AJC reported in 2016 that the company leased about 400,000 street lights to governments for roughly $80 million a year.<sup><a href="#s12" data-go="sources">12</a></sup> Public meeting packets show what individual projects cost.</p>
+  <p>Cities and counties are among the utilities' largest lighting customers, in Tennessee as in Georgia. The best public record is Georgia's. The AJC reported in 2016 that the company leased about 400,000 street lights to governments for roughly $80 million a year.<sup><a href="#s12" data-go="sources">12</a></sup> Public meeting packets show what individual projects cost.</p>
 
   <div class="grid g3">
     <div class="card fault"><span class="pill">Dunwoody</span><h3>Pre-pay, then pay monthly</h3><p>$200,119 up front for 24 path lights, plus $687.36 a month. A second phase in 2025: about $120,000 for 13 lights, plus $372.32 a month.<sup><a href="#s2" data-go="sources">2</a>,<a href="#s10" data-go="sources">10</a></sup></p></div>
@@ -446,16 +501,16 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 
   <h2>What ownership looks like</h2>
   <div class="grid g2">
-    <div class="card win"><h3>Other cities have taken their lights back</h3><p>Boulder, Colorado acquired its street lights from its utility in 2024, and Huntington Beach, California bought more than 11,000 from Southern California Edison, both to lower long-run cost and control maintenance.<sup><a href="#s27" data-go="sources">27</a></sup> A lease-to-own system gets a Georgia government to the same place without a bond issue.</p></div>
+    <div class="card win"><h3>Other cities have taken their lights back</h3><p>Boulder, Colorado acquired its street lights from its utility in 2024, and Huntington Beach, California bought more than 11,000 from Southern California Edison, both to lower long-run cost and control maintenance.<sup><a href="#s27" data-go="sources">27</a></sup> A lease-to-own system gets a Georgia or Tennessee government to the same place without a bond issue.</p></div>
     <div class="card win"><h3>Fits Georgia's multi-year contract rules</h3><p>O.C.G.A. § 36-60-13 governs local governments' multi-year lease and purchase contracts, including annual termination and non-appropriation provisions.<sup><a href="#s16" data-go="sources">16</a></sup> We draft the lease with your attorney to comply.</p></div>
   </div>
-  <div class="note" style="margin-top:16px">Parks, trails, streetscapes, public safety buildings and parking: send us the site and we will price it both ways.</div>
+  <div class="note" style="margin-top:16px">Tennessee local governments have their own multi-year contract rules; we work with your attorney on those as well. Parks, trails, streetscapes, public safety buildings and parking: send us the site and we will price it both ways.</div>
 </section>
 
 <!-- ================= SOURCES ================= -->
 <section class="tab" id="sources">
   <h2 style="margin-top:.2em">Sources and method</h2>
-  <p>Georgia Power figures come from its own tariff sheets and from agreements posted in public meeting packets. Etrenzik figures are planning estimates from published market prices. Reviewed December 2026.</p>
+  <p>Georgia Power is the detailed case study on this site because its tariffs and contracts are public. Tennessee utilities are described in general terms only. Georgia Power figures come from its own tariff sheets and from agreements posted in public meeting packets. Etrenzik figures are planning estimates from published market prices. Reviewed December 2026.</p>
   <ol class="src">
     <li id="s1">Georgia Power Lighting Services Agreement (governmental form, 2019), City of Forest Park agenda packet. <a href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/forestpark-meet-21968bcd0d794f81968207d51c874940/ITEM-Attachment-001-572c3efa1ca649c7a3f9262f1cb234b7.pdf">PDF</a></li>
     <li id="s2">City of Dunwoody staff memo and Georgia Power proposal, Winters Chapel path lighting, Oct. 24, 2022. <a href="https://jkheneghan.com/city/meetings/2022/Oct/10242022_Winters_Chapel_phase1_Path_lighting.pdf">PDF</a></li>
@@ -484,6 +539,8 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
     <li id="s25">Cornelia city meeting summary, Sugar Creek street lights (Citizen Portal). <a href="https://citizenportal.ai/articles/10845822/georgia/habersham-county/cornelia/sugar-creek-residents-ask-cornelia-to-take-over-streetlights-cite-safety-concerns">Summary</a></li>
     <li id="s26">Americus Times-Recorder, July 10, 2019. <a href="https://www.americustimesrecorder.com/2019/07/10/board-of-education-to-make-important-decisions-thursday/">Article</a></li>
     <li id="s27">City of Boulder <a href="https://bouldercolorado.gov/projects/streetlight-acquisition">streetlight acquisition</a>; U.S. DOE Better Buildings, <a href="https://betterbuildingssolutioncenter.energy.gov/huntington-beach-ca">Huntington Beach</a>.</li>
+    <li id="s28">DarkSky International and the Illuminating Engineering Society, Five Principles for Responsible Outdoor Lighting. <a href="https://darksky.org/resources/guides-and-how-tos/lighting-principles/">Page</a></li>
+    <li id="s29">Examples of Tennessee leased lighting programs: Memphis Light, Gas and Water <a href="https://www.mlgw.com/images/content/files/pdf_rates/LeasedOutdoorLightingRates.pdf">leased outdoor lighting rates</a>; Middle Tennessee Electric <a href="https://www.mte.com/OutdoorLights">outdoor lights</a>.</li>
   </ol>
 </section>
 
@@ -491,7 +548,7 @@ ol.src{font-size:.88rem;padding-left:1.4em} ol.src li{margin:.35em 0;word-break:
 
 <footer><div class="wrap">
   <p>Figures on this site are illustrative planning estimates, not a quote or an offer of financing. Actual lease payments depend on site conditions, equipment selection and credit approval. Georgia Power figures are taken from the public documents cited and may not reflect your agreement or current pricing. Nothing here is legal advice; consult your attorney before ending any contract.</p>
-  <p>Etrenzik is not affiliated with Georgia Power Company. Georgia Power is a trademark of its owner.</p>
+  <p>Etrenzik is not affiliated with Georgia Power Company or any other utility named on this site. Utility names are trademarks of their owners. Fixture and pole links open the Discount Kings store.</p>
   <p>© 2026 Etrenzik</p>
 </div></footer>
 
