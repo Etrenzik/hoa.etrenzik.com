@@ -537,6 +537,15 @@ label.f select,label.f input[type=search]{padding:8px;border:1px solid var(--axi
       <button class="statebtn" data-state="AL">Show Alabama utilities</button></div>
   </div>
 
+  <h2>Tennessee and Alabama, run with published rates</h2>
+  <p>We put the rates above through the same 25-year model used for Georgia. Each row is one light, with 3% yearly utility increases, against an Etrenzik lease for a decorative post-top light with underground wiring.</p>
+  <div class="card tablewrap"><table id="stateTable"></table>
+  <p class="small" style="margin-top:10px">Utility figures are the published monthly rental for one LED fixture plus one pole, and any published set-up or up-front charge.<sup><a href="#s30" data-go="sources">30</a>,<a href="#s31" data-go="sources">31</a></sup> The Tennessee rows are standard rental lights, mostly cobra-head fixtures on wood poles, so they are not the same product as a decorative post-top system; Tennessee utilities quote decorative subdivision lighting separately and we found no public prices for it. The Alabaster, Alabama agreement ($12.44 per light per month) is left out because the developer's up-front buydown is not stated in the posted document.</p></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card win"><h3>Where the lease wins</h3><p>Where the utility collects a large payment up front and still bills every month, as in the Gadsden and Dunwoody contracts, the lease costs less over 25 years and asks for nothing on day one. The Gadsden result depends on utility prices rising by more than about 1.25% a year.</p></div>
+    <div class="card"><h3>Where it does not, on cost alone</h3><p>Against a low monthly rental with little or nothing down, the utility is cheaper over 25 years. There the reasons to lease are different ones: you choose the fixture and pole, you own the system after year ten, and service terms are written into your contract.</p></div>
+  </div>
+
   <h2>Find your utility</h2>
   <div class="controls">
     <label class="f">State<select id="dirState"><option value="">All states</option></select></label>
@@ -772,6 +781,15 @@ function exitCalc(){
   sel.onchange=render; q.oninput=render;
   document.querySelectorAll('.statebtn').forEach(b=>b.onclick=()=>{sel.value=b.dataset.state;q.value='';render();sel.scrollIntoView({behavior:'smooth',block:'start'});});
   render();
+})();
+/* ---------- state comparison ---------- */
+(function(){
+  const esc=0.03, ours=usSeries(1,esc)[YEARS];
+  const rows=[['Alabama Power, Gadsden (25 pedestrian lights)',131273.94/25,581.75/25],['Nashville Electric Service, LED + metal pole',300,29.67],['Nashville Electric Service, LED + wood pole',300,24.39],['Knoxville Utilities Board, LED + pole',300,15.27],['EPB Chattanooga, LED + wood pole',30,13.60]];
+  let h='<tr><th>Utility example</th><th class="n">Up front</th><th class="n">Monthly</th><th class="n">Utility, 25 yrs</th><th class="n">Etrenzik, 25 yrs</th><th class="n">Result</th></tr>';
+  rows.forEach(r=>{const g=gpSeries(r[1],r[2],esc)[YEARS], d=g-ours;
+    h+='<tr><td>'+r[0]+'</td><td class="n">'+usd(r[1])+'</td><td class="n">'+usd2(r[2])+'</td><td class="n">'+usd(g)+'</td><td class="n">'+usd(ours)+'</td><td class="n">'+(d>=0?'<b style="color:var(--good)">Lease saves '+usd(d)+'</b>':'Utility lower by '+usd(-d))+'</td></tr>';});
+  $('stateTable').innerHTML=h;
 })();
 renderSnap(); calc(); exitCalc();
 })();
