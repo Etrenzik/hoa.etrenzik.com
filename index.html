@@ -873,7 +873,7 @@ function exitCalc(){
     const b=mk('button','prod'); b.type='button';
     const ph=mk('div','ph'); const im=mk('img'); im.src='catalog/img/'+p.id+'.jpg'; im.alt=p.name+' luminaire'; im.loading='lazy'; ph.appendChild(im); b.appendChild(ph);
     b.appendChild(mk('h3',null,p.name)); b.appendChild(mk('div','ty',p.type+' \u00b7 '+p.id));
-    const ch=mk('div','chips'); ch.appendChild(mk('span','chip',range(p.watt))); ch.appendChild(mk('span','chip','3000K\u20135000K'));
+    const ch=mk('div','chips'); ch.appendChild(mk('span','chip',range(p.watt))); ch.appendChild(mk('span','chip',p.chip||'3000K\u20135000K'));
     if(p.cutoff)ch.appendChild(mk('span','chip g','Full cutoff')); ch.appendChild(mk('span','chip','See options \u2192')); b.appendChild(ch);
     b.onclick=()=>{show(p.id);go('options');}; grid.appendChild(b);
     const pb=mk('button',null,p.name); pb.type='button'; pb.dataset.id=p.id; pb.onclick=()=>show(p.id); pick.appendChild(pb);
